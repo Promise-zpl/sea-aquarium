@@ -1,0 +1,62 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Documentation
+*.md
+!README.md
+docs
+
+# Docker
+Dockerfile*
+docker-compose*
+.dockerignore
+
+# Environment
+.env
+.env.*
+
+# Python
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info
+.venv
+venv
+env
+
+# Node.js
+node_modules
+npm-debug.log
+.npm
+.npm-cache
+
+# Logs
+*.log
+logs
+
+# Storage and output directories (will be mounted as volumes)
+storage
+storage-models
+storage-user
+backend/outputs
+ui/.next
+
+# Temporary files
+temp
+tmp
+*.tmp

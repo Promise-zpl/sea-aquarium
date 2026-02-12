@@ -1,0 +1,3 @@
+[submodule "backend/comfyui-generate-api"]
+	path = backend/comfyui-generate-api
+	url = git@gitee.com:metastone-project/comfyui-generate-api.git

@@ -1,0 +1,119 @@
+services:
+  # sea-aquarium-backend服务 - AI图像生成核心引擎
+  sea-aquarium-backend:
+    image: swr.cn-east-3.myhuaweicloud.com/cloud-mdgx/sea-aquarium-metax:${TAG:-latest}
+    container_name: sea-aquarium-backend
+    environment:
+      - CLI_ARGS=
+      - PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple/
+      - PIP_TRUSTED_HOST=mirrors.aliyun.com
+      - HF_ENDPOINT=https://hf-mirror.com
+    ports:
+      - "9100:8188"
+    shm_size: 8gb
+    volumes:
+      - sea-aquarium-models:/root/ComfyUI/models
+      - sea-aquarium-hf-hub:/root/.cache/huggingface/hub
+      - sea-aquarium-torch-hub:/root/.cache/torch/hub
+      - sea-aquarium-input:/root/ComfyUI/input
+      - sea-aquarium-output:/root/ComfyUI/output
+      - sea-aquarium-workflows:/root/ComfyUI/user/default/workflows
+      - /opt/mxdriver/bin/mx-smi:/opt/mxdriver/bin/mx-smi:ro
+    networks:
+      - sea-aquarium-network
+    restart: unless-stopped
+    devices:
+      - /dev/dri:/dev/dri
+      - /dev/mxcd:/dev/mxcd
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- --timeout=5 http://localhost:8188/ >/dev/null 2>&1 || exit 1"]
+      interval: 20s
+      timeout: 10s
+      retries: 10
+      start_period: 60s
+  # sea-aquarium Frontend - Next.js UI
+  sea-aquarium-frontend:
+    container_name: sea-aquarium-frontend
+    image: swr.cn-east-3.myhuaweicloud.com/promise_docker_hub/seaglyph-frontend:2026-02-11-ui-thumbfix
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - NEXT_TELEMETRY_DISABLED=1
+      - NEXTAUTH_URL=http://localhost:3000
+      - NEXT_PUBLIC_API_URL=http://165.154.152.18:9100
+      - AUTH_TRUST_HOST=true
+      - NEXTAUTH_SECRET=replace_with_long_random_secret
+      - COMFYUI_API_URL_INTERNAL=http://sea-aquarium-backend:8188
+      - DATABASE_URL=postgresql://user:password@db:5432/seaglyph?schema=public
+      - MINIO_ENDPOINT=http://minio:9000
+      - MINIO_PUBLIC_URL=http://localhost:9000
+      - MINIO_ACCESS_KEY=admin
+      - MINIO_SECRET_KEY=password123
+      - MINIO_BUCKET_NAME=ai-generated
+    networks:
+      - sea-aquarium-network
+    depends_on:
+      sea-aquarium-backend:
+        condition: service_healthy
+      db:
+        condition: service_started
+      minio:
+        condition: service_started
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+  db:
+    image: postgres:15-alpine
+    container_name: sea-aquarium-db
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: seaglyph
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - sea-aquarium-network
+    restart: unless-stopped
+  minio:
+    image: minio/minio:latest
+    container_name: sea-aquarium-minio
+    command: server /data --console-address ":9001"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: admin
+      MINIO_ROOT_PASSWORD: password123
+    volumes:
+      - minio_data:/data
+    networks:
+      - sea-aquarium-network
+    restart: unless-stopped
+# 网络配置
+networks:
+  sea-aquarium-network:
+    driver: bridge
+    name: sea-aquarium-network
+# 卷配置（可选，用于持久化数据）
+volumes:
+  sea-aquarium-models:
+    name: sea-aquarium-models
+  sea-aquarium-hf-hub:
+    name: sea-aquarium-hf-hub
+  sea-aquarium-torch-hub:
+    name: sea-aquarium-torch-hub
+  sea-aquarium-input:
+    name: sea-aquarium-input
+  sea-aquarium-output:
+    name: sea-aquarium-output
+  sea-aquarium-workflows:
+    name: sea-aquarium-workflows
+  postgres_data:
+  minio_data:

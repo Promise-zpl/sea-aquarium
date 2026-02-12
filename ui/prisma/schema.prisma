@@ -1,0 +1,105 @@
+// ui/prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+  // 👇 关键：必须加上这个，否则 Docker 里会报错！
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  username  String   @unique
+  password  String
+  nickname  String?  
+  avatar    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  chats     Chat[]
+  generations   Generation[] // 🟢 新增：关联创作记录
+}
+
+// === 1. Chat 表 (注意字段名是 sessionConfig) ===
+model Chat {
+  id            String    @id @default(cuid())
+  title         String    @db.Text
+  
+  // 核心：绑定用户实现隔离
+  userId        String
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  mode          String    @default("single")
+  
+  // 对应 Server Actions 代码里的 sessionConfig
+  sessionConfig Json?     
+
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  messages      Message[]
+
+  @@index([userId])
+  @@index([updatedAt])
+}
+
+// === 2. Message 表 (关键修复) ===
+model Message {
+  id          String   @id @default(cuid())
+  role        String
+  content     String   @db.Text
+  
+  // 图片数组
+  images      String[] 
+  
+  // 未来附件扩展
+  attachments Json?    
+
+  modelId     String?  
+  providerId  String?  
+
+  metadata    Json?
+  
+  chatId      String
+  chat        Chat     @relation(fields: [chatId], references: [id], onDelete: Cascade)
+
+  createdAt   DateTime @default(now())
+  
+  @@index([chatId])
+}
+
+
+// 🟢 新增：创作记录表 (All-in-One)
+model Generation {
+  id        String   @id @default(cuid())
+  
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // 类型区分: TEXT_TO_IMAGE, IMAGE_TO_VIDEO 等
+  type      String   
+  
+  // 内容
+  prompt    String   @db.Text
+  
+  // 结果 (云端 URL 或 Mock URL)
+  url       String   @db.Text 
+  
+  // 原始图 (图生图/图生视的底图)
+  thumbnailUrl String? @db.Text
+  sourceUrl String?  @db.Text 
+
+  // 参数 (存 JSON，方便扩展)
+  params    Json?     
+
+  // 状态
+  status    String   @default("SUCCESS") // 暂时默认成功，简化流程
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+}

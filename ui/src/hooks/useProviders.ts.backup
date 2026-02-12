@@ -1,0 +1,214 @@
+'use client'
+
+import { useState, useEffect, useCallback } from 'react'
+import { Provider, CreateProviderRequest, UpdateProviderRequest } from '@/types'
+import { useClientStorage } from './useClientStorage'
+
+export function useProviders() {
+  const [providers, setProviders] = useState<Provider[]>([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+  const { isClient, setItem, getItem } = useClientStorage()
+
+  // Load providers from API and sync to localStorage
+  const loadProviders = useCallback(async () => {
+    try {
+      setLoading(true)
+      setError(null)
+
+      // First, try to get from localStorage for immediate display
+      const localProviders = getItem<Provider[]>('ai-playground-providers', [])
+      if (localProviders && localProviders.length > 0) {
+        setProviders(localProviders)
+      }
+
+      // Then fetch from API for latest data
+      const response = await fetch('/api/providers')
+      if (!response.ok) {
+        throw new Error(`Failed to load providers: ${response.statusText}`)
+      }
+      const result = await response.json()
+      const apiProviders = Array.isArray(result) ? result : result.data || []
+
+      // Update state and localStorage
+      setProviders(apiProviders)
+      if (isClient) {
+        setItem('ai-playground-providers', apiProviders)
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to load providers')
+      setProviders([]) // Set empty array on error
+    } finally {
+      setLoading(false)
+    }
+  }, []) // Remove dependencies to prevent infinite loop
+
+  // Initial load
+  useEffect(() => {
+    if (isClient) {
+      loadProviders()
+    } else {
+      setLoading(false)
+    }
+  }, [isClient]) // Only depend on isClient
+
+  // Create a new provider
+  const createProvider = useCallback(async (data: CreateProviderRequest): Promise<Provider | null> => {
+    try {
+      setError(null)
+      const response = await fetch('/api/providers', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data),
+      })
+
+      if (!response.ok) {
+        throw new Error(`Failed to create provider: ${response.statusText}`)
+      }
+
+      const result = await response.json()
+      const newProvider = result.data || result
+
+      // Update state first
+      const updatedProviders = [...providers, newProvider]
+      setProviders(updatedProviders)
+
+      // Save to localStorage for persistence
+      if (isClient) {
+        console.log('Saving providers to localStorage:', updatedProviders)
+        setItem('ai-playground-providers', updatedProviders)
+      }
+
+      return newProvider
+    } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : 'Failed to create provider'
+      setError(errorMessage)
+      throw err
+    }
+  }, [providers, isClient, setItem])
+
+  // Update an existing provider
+  const updateProvider = useCallback(async (id: string, data: UpdateProviderRequest): Promise<Provider | null> => {
+    try {
+      setError(null)
+      const response = await fetch(`/api/providers/${id}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data),
+      })
+
+      if (!response.ok) {
+        throw new Error(`Failed to update provider: ${response.statusText}`)
+      }
+
+      const result = await response.json()
+      const updatedProvider = result.data || result
+      setProviders(prev => prev.map(p => p.id === id ? updatedProvider : p))
+      return updatedProvider
+    } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : 'Failed to update provider'
+      setError(errorMessage)
+      throw err
+    }
+  }, [])
+
+  // Delete a provider
+  const deleteProvider = useCallback(async (id: string): Promise<boolean> => {
+    try {
+      setError(null)
+      const response = await fetch(`/api/providers/${id}`, {
+        method: 'DELETE',
+      })
+
+      if (!response.ok) {
+        throw new Error(`Failed to delete provider: ${response.statusText}`)
+      }
+
+      setProviders(prev => prev.filter(p => p.id !== id))
+      return true
+    } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : 'Failed to delete provider'
+      setError(errorMessage)
+      throw err
+    }
+  }, [])
+
+  // Test provider connection
+  const testProvider = useCallback(async (id: string): Promise<{ success: boolean; error?: string }> => {
+    try {
+      setError(null)
+      const response = await fetch(`/api/providers/${id}/test`, {
+        method: 'POST',
+      })
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}))
+        return {
+          success: false,
+          error: errorData.error || `Test failed: ${response.statusText}`
+        }
+      }
+
+      const result = await response.json()
+      return {
+        success: result.success,
+        error: result.error
+      }
+    } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : 'Test failed'
+      return {
+        success: false,
+        error: errorMessage
+      }
+    }
+  }, [])
+
+  // Get active providers
+  const activeProviders = (providers || []).filter(p => p.enabled)
+
+  // Get provider by ID from local state
+  const getProviderById = useCallback((id: string): Provider | undefined => {
+    return (providers || []).find(p => p.id === id)
+  }, [providers])
+
+  // Get providers with available models
+  const providersWithModels = (providers || []).filter(p => p.models.length > 0 && p.enabled)
+
+  // Toggle provider enabled status
+  const toggleProvider = useCallback(async (id: string): Promise<boolean> => {
+    const provider = getProviderById(id)
+    if (!provider) return false
+
+    try {
+      await updateProvider(id, { enabled: !provider.enabled })
+      return true
+    } catch {
+      return false
+    }
+  }, [getProviderById, updateProvider])
+
+  // Clear error
+  const clearError = useCallback(() => {
+    setError(null)
+  }, [])
+
+  return {
+    providers,
+    activeProviders,
+    providersWithModels,
+    loading,
+    error,
+    createProvider,
+    updateProvider,
+    deleteProvider,
+    testProvider,
+    getProviderById,
+    toggleProvider,
+    clearError,
+    refreshProviders: loadProviders,
+  }
+}

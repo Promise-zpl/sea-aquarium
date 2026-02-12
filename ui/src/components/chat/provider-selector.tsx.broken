@@ -1,0 +1,134 @@
+'use client'
+
+import { useState } from 'react'
+import { Provider } from '@/types'
+import { Button } from '@/components/ui/button'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+  DropdownMenuSeparator,
+} from '@/components/ui/dropdown-menu'
+import { Badge } from '@/components/ui/badge'
+
+interface ProviderSelectorProps {
+  mode: 'single' | 'comparison'
+  selectedProviders: string[]
+  onSelectionChange: (providers: string[]) => void
+  providers: Provider[]
+}
+
+export function ProviderSelector({
+  mode,
+  selectedProviders,
+  onSelectionChange,
+  providers,
+}: ProviderSelectorProps) {
+  const [isOpen, setIsOpen] = useState(false)
+
+  const handleProviderToggle = (providerId: string) => {
+    if (mode === 'single') {
+      // Single mode: replace selection
+      onSelectionChange([providerId])
+    } else {
+      // Comparison mode: add/remove from selection
+      if (selectedProviders.includes(providerId)) {
+        onSelectionChange(selectedProviders.filter(id => id !== providerId))
+      } else {
+        onSelectionChange([...selectedProviders, providerId])
+      }
+    }
+  }
+
+  const getSelectedProvider = () => {
+    return providers.find(p => p.id === selectedProviders[0])
+  }
+
+  const getDisplayText = () => {
+    if (mode === 'single') {
+      const provider = getSelectedProvider()
+      return provider ? provider.name : 'Select AI Provider'
+    } else {
+      if (selectedProviders.length === 0) {
+        return 'Select AI Providers'
+      }
+      return `${selectedProviders.length} Provider${selectedProviders.length > 1 ? 's' : ''} Selected`
+    }
+  }
+
+  return (
+    <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>
+      <DropdownMenuTrigger asChild>
+        <Button
+          variant="outline"
+          className="min-w-[200px] justify-between"
+          disabled={providers.length === 0}
+        >
+          <span className="truncate">{getDisplayText()}</span>
+          <svg className="ml-2 h-4 w-4 shrink-0 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+          </svg>
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent className="w-56" align="end">
+        {providers.length === 0 ? (
+          <div className="p-2 text-sm text-muted-foreground">
+            No providers available. Add providers in settings.
+          </div>
+        ) : (
+          <>
+            {providers.map((provider) => (
+              <DropdownMenuItem
+                key={provider.id}
+                onClick={() => handleProviderToggle(provider.id)}
+                className="flex items-center justify-between p-3"
+              >
+                <div className="flex items-center space-x-2">
+                  <div className="w-2 h-2 rounded-full bg-green-500" />
+                  <span className="font-medium">{provider.name}</span>
+                </div>
+
+                {mode === 'comparison' && (
+                  <Badge
+                    variant={selectedProviders.includes(provider.id) ? 'default' : 'secondary'}
+                    className="ml-auto"
+                  >
+                    {selectedProviders.includes(provider.id) ? 'Selected' : 'Select'}
+                  </Badge>
+                )}
+
+                {mode === 'single' && selectedProviders[0] === provider.id && (
+                  <svg className="h-4 w-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                )}
+              </DropdownMenuItem>
+            ))}
+
+            {mode === 'comparison' && selectedProviders.length > 0 && (
+              <>
+                <DropdownMenuSeparator />
+                <div className="p-2">
+                  <div className="text-xs text-muted-foreground mb-1">
+                    Selected Providers:
+                  </div>
+                  <div className="flex flex-wrap gap-1">
+                    {selectedProviders.map((providerId) => {
+                      const provider = providers.find(p => p.id === providerId)
+                      return provider ? (
+                        <Badge key={providerId} variant="default" className="text-xs">
+                          {provider.name}
+                        </Badge>
+                      ) : null
+                    })}
+                  </div>
+                </div>
+              </>
+            )}
+          </>
+        )}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}

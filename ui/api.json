@@ -1,0 +1,1267 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "ComfyUI API Server",
+        "description": "基于ComfyUI的高性能文生图API服务",
+        "version": "1.0.0"
+    },
+    "paths": {
+        "/api/generate": {
+            "post": {
+                "tags": [
+                    "生成"
+                ],
+                "summary": "generate image/video",
+                "description": "生成接口，直接将工作流提交到ComfyUI并返回prompt_id\n\n- **prompt**: 正面提示词，必填\n- **negative_prompt**: 负面提示词 (可选)\n- **workflow**: 使用的工作流名称，必填\n- **input_image**: 输入图像 (可选, 图生图必填，图生视频必填)\n- **denoise**: 降噪强度 (可选)\n- **width/height**: 图像尺寸 (可选，必须是8的倍数)\n- **custom_params**: 自定义节点参数 (可选)",
+                "operationId": "generate_image_api_generate_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/GenerateRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/GenerateResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/generate/{prompt_id}": {
+            "get": {
+                "tags": [
+                    "生成"
+                ],
+                "summary": "query generation status",
+                "description": "查询指定prompt_id的执行状态以及输出文件信息",
+                "operationId": "get_generate_status_api_generate__prompt_id__get",
+                "parameters": [
+                    {
+                        "name": "prompt_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Prompt Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/GenerateStatusResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/upload_files": {
+            "post": {
+                "tags": [
+                    "生成"
+                ],
+                "summary": "upload files for image or video",
+                "description": "上传图像或视频到ComfyUI input目录，用于图生图\\图生视频工作流\n\n- **file**: 支持图像/视频文件 (image类支持 PNG, JPEG, WEBP 等格式，video类支持 mp4, mov, avi, mkv, webm 等格式)\n- **keep_filename**: 是否保留原文件名 (默认false，使用UUID生成唯一文件名)",
+                "operationId": "upload_files_api_upload_files_post",
+                "parameters": [
+                    {
+                        "name": "keep_filename",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Keep Filename"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Body_upload_files_api_upload_files_post"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/workflows": {
+            "get": {
+                "tags": [
+                    "工作流"
+                ],
+                "summary": "Get workflow list",
+                "description": "获取所有可用的工作流列表\n\n返回工作流的基本信息，包括名称、类型、节点数量等",
+                "operationId": "list_workflows_api_workflows_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/WorkflowListResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/workflows/{workflow_name}": {
+            "get": {
+                "tags": [
+                    "工作流"
+                ],
+                "summary": "Get workflow detail by workflow_name",
+                "description": "获取指定工作流的详细信息\n\n- **workflow_name**: 工作流名称",
+                "operationId": "get_workflow_detail_api_workflows__workflow_name__get",
+                "parameters": [
+                    {
+                        "name": "workflow_name",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Workflow Name"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "工作流"
+                ],
+                "summary": "Delete workflow by workflow_name",
+                "description": "删除指定的工作流\n\n- **workflow_name**: 工作流名称",
+                "operationId": "delete_workflow_api_workflows__workflow_name__delete",
+                "parameters": [
+                    {
+                        "name": "workflow_name",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Workflow Name"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/workflows/upload": {
+            "post": {
+                "tags": [
+                    "工作流"
+                ],
+                "summary": "Upload workflow",
+                "description": "上传新的工作流\n\n- **name**: 工作流名称\n- **workflow_data**: 工作流JSON数据\n- **description**: 工作流描述 (可选)\n- **overwrite**: 是否覆盖已存在的工作流",
+                "operationId": "upload_workflow_api_workflows_upload_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/WorkflowUploadRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/workflows/upload_file": {
+            "post": {
+                "tags": [
+                    "工作流"
+                ],
+                "summary": "Upload workflow file",
+                "description": "通过文件上传工作流\n\n- **file**: 工作流JSON文件\n- **name**: 工作流名称 (可选，默认使用文件名)\n- **overwrite**: 是否覆盖已存在的工作流",
+                "operationId": "upload_workflow_file_api_workflows_upload_file_post",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "title": "Name"
+                        }
+                    },
+                    {
+                        "name": "overwrite",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean",
+                            "default": false,
+                            "title": "Overwrite"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Body_upload_workflow_file_api_workflows_upload_file_post"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/workflows/{workflow_name}/reload": {
+            "post": {
+                "tags": [
+                    "工作流"
+                ],
+                "summary": "Reload workflow by workflow_name",
+                "description": "重新加载指定的工作流\n\n- **workflow_name**: 工作流名称",
+                "operationId": "reload_workflow_api_workflows__workflow_name__reload_post",
+                "parameters": [
+                    {
+                        "name": "workflow_name",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Workflow Name"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/workflows/{workflow_name}/preview": {
+            "get": {
+                "tags": [
+                    "工作流"
+                ],
+                "summary": "Preview workflow structure",
+                "description": "预览工作流的结构信息，用于调试和可视化\n\n- **workflow_name**: 工作流名称",
+                "operationId": "preview_workflow_api_workflows__workflow_name__preview_get",
+                "parameters": [
+                    {
+                        "name": "workflow_name",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Workflow Name"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/comfy/{path}": {
+            "post": {
+                "tags": [
+                    "ComfyUI代理"
+                ],
+                "summary": "proxy request to ComfyUI",
+                "operationId": "proxy_to_comfyui_api_comfy__path__post",
+                "parameters": [
+                    {
+                        "name": "path",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Path"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "head": {
+                "tags": [
+                    "ComfyUI代理"
+                ],
+                "summary": "proxy request to ComfyUI",
+                "operationId": "proxy_to_comfyui_api_comfy__path__post",
+                "parameters": [
+                    {
+                        "name": "path",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Path"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "ComfyUI代理"
+                ],
+                "summary": "proxy request to ComfyUI",
+                "operationId": "proxy_to_comfyui_api_comfy__path__post",
+                "parameters": [
+                    {
+                        "name": "path",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Path"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "options": {
+                "tags": [
+                    "ComfyUI代理"
+                ],
+                "summary": "proxy request to ComfyUI",
+                "operationId": "proxy_to_comfyui_api_comfy__path__post",
+                "parameters": [
+                    {
+                        "name": "path",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Path"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "ComfyUI代理"
+                ],
+                "summary": "proxy request to ComfyUI",
+                "operationId": "proxy_to_comfyui_api_comfy__path__post",
+                "parameters": [
+                    {
+                        "name": "path",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Path"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "get": {
+                "tags": [
+                    "ComfyUI代理"
+                ],
+                "summary": "proxy request to ComfyUI",
+                "operationId": "proxy_to_comfyui_api_comfy__path__post",
+                "parameters": [
+                    {
+                        "name": "path",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Path"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "tags": [
+                    "ComfyUI代理"
+                ],
+                "summary": "proxy request to ComfyUI",
+                "operationId": "proxy_to_comfyui_api_comfy__path__post",
+                "parameters": [
+                    {
+                        "name": "path",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Path"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/": {
+            "get": {
+                "summary": "Root",
+                "description": "根路径",
+                "operationId": "root__get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/view": {
+            "get": {
+                "summary": "View Files",
+                "description": "查看生成的文件- 兼容ComfyUI的/view端点",
+                "operationId": "view_files_view_get",
+                "parameters": [
+                    {
+                        "name": "filename",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "description": "filename",
+                            "title": "Filename"
+                        },
+                        "description": "filename"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/health": {
+            "get": {
+                "summary": "Health Check",
+                "description": "健康检查",
+                "operationId": "health_check_health_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "Body_upload_files_api_upload_files_post": {
+                "properties": {
+                    "file": {
+                        "type": "string",
+                        "format": "binary",
+                        "title": "File"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "file"
+                ],
+                "title": "Body_upload_files_api_upload_files_post"
+            },
+            "Body_upload_workflow_file_api_workflows_upload_file_post": {
+                "properties": {
+                    "file": {
+                        "type": "string",
+                        "format": "binary",
+                        "title": "File"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "file"
+                ],
+                "title": "Body_upload_workflow_file_api_workflows_upload_file_post"
+            },
+            "GenerateRequest": {
+                "properties": {
+                    "prompt": {
+                        "type": "string",
+                        "maxLength": 2000,
+                        "minLength": 1,
+                        "title": "Prompt",
+                        "description": "positive prompt"
+                    },
+                    "negative_prompt": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 2000
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Negative Prompt",
+                        "description": "negative prompt",
+                        "default": ""
+                    },
+                    "workflow": {
+                        "type": "string",
+                        "title": "Workflow",
+                        "description": "workflow file name"
+                    },
+                    "input_image": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Input Image",
+                        "description": "input image filename (need to upload to ComfyUI input directory) or base64 encoded image data"
+                    },
+                    "denoise": {
+                        "anyOf": [
+                            {
+                                "type": "number",
+                                "maximum": 1.0,
+                                "minimum": 0.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Denoise",
+                        "description": "denoise, 0.0=fully preserve original image, 1.0=fully redraw"
+                    },
+                    "width": {
+                        "anyOf": [
+                            {
+                                "type": "integer",
+                                "maximum": 2048.0,
+                                "minimum": 64.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Width",
+                        "description": "image width"
+                    },
+                    "height": {
+                        "anyOf": [
+                            {
+                                "type": "integer",
+                                "maximum": 2048.0,
+                                "minimum": 64.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Height",
+                        "description": "image height"
+                    },
+                    "steps": {
+                        "anyOf": [
+                            {
+                                "type": "integer",
+                                "maximum": 100.0,
+                                "minimum": 1.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Steps",
+                        "description": "steps"
+                    },
+                    "cfg_scale": {
+                        "anyOf": [
+                            {
+                                "type": "number",
+                                "maximum": 20.0,
+                                "minimum": 1.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Cfg Scale",
+                        "description": "CFG Scale"
+                    },
+                    "seed": {
+                        "anyOf": [
+                            {
+                                "type": "integer"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Seed",
+                        "description": "random seed, -1 for random",
+                        "default": -1
+                    },
+                    "sampler_name": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Sampler Name",
+                        "description": "sampler name"
+                    },
+                    "batch_size": {
+                        "anyOf": [
+                            {
+                                "type": "integer",
+                                "maximum": 4.0,
+                                "minimum": 1.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Batch Size",
+                        "description": "batch size"
+                    },
+                    "output_format": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/ImageFormat"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "description": "output format",
+                        "default": "png"
+                    },
+                    "custom_params": {
+                        "anyOf": [
+                            {
+                                "additionalProperties": true,
+                                "type": "object"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Custom Params",
+                        "description": "custom parameters, will override the corresponding parameters in workflow"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "prompt",
+                    "workflow"
+                ],
+                "title": "GenerateRequest",
+                "description": "图像生成请求模型"
+            },
+            "GenerateResponse": {
+                "properties": {
+                    "prompt_id": {
+                        "type": "string",
+                        "title": "Prompt Id",
+                        "description": "ComfyUI prompt id"
+                    },
+                    "workflow": {
+                        "type": "string",
+                        "title": "Workflow",
+                        "description": "workflow file name"
+                    },
+                    "status": {
+                        "type": "string",
+                        "title": "Status",
+                        "description": "generation status",
+                        "default": "submitted"
+                    },
+                    "message": {
+                        "type": "string",
+                        "title": "Message",
+                        "description": "status message"
+                    },
+                    "client_id": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Client Id",
+                        "description": "ComfyUI client id"
+                    },
+                    "metadata": {
+                        "additionalProperties": true,
+                        "type": "object",
+                        "title": "Metadata",
+                        "description": "metadata for frontend follow-ups"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "prompt_id",
+                    "workflow",
+                    "message"
+                ],
+                "title": "GenerateResponse",
+                "description": "图像生成响应模型"
+            },
+            "GenerateStatusResponse": {
+                "properties": {
+                    "prompt_id": {
+                        "type": "string",
+                        "title": "Prompt Id",
+                        "description": "ComfyUI prompt id"
+                    },
+                    "status": {
+                        "type": "string",
+                        "title": "Status",
+                        "description": "当前状态字符串",
+                        "default": "unknown"
+                    },
+                    "completed": {
+                        "type": "boolean",
+                        "title": "Completed",
+                        "description": "任务是否完成",
+                        "default": false
+                    },
+                    "message": {
+                        "type": "string",
+                        "title": "Message",
+                        "description": "状态消息",
+                        "default": ""
+                    },
+                    "files": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Files",
+                        "description": "生成的输出文件URL列表"
+                    },
+                    "error": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Error",
+                        "description": "错误信息（如果有）"
+                    },
+                    "elapsed_time": {
+                        "anyOf": [
+                            {
+                                "type": "number"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Elapsed Time",
+                        "description": "执行耗时（秒）"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "prompt_id"
+                ],
+                "title": "GenerateStatusResponse",
+                "description": "生成状态查询响应"
+            },
+            "HTTPValidationError": {
+                "properties": {
+                    "detail": {
+                        "items": {
+                            "$ref": "#/components/schemas/ValidationError"
+                        },
+                        "type": "array",
+                        "title": "Detail"
+                    }
+                },
+                "type": "object",
+                "title": "HTTPValidationError"
+            },
+            "ImageFormat": {
+                "type": "string",
+                "enum": [
+                    "png",
+                    "jpeg",
+                    "webp"
+                ],
+                "title": "ImageFormat",
+                "description": "图像格式枚举"
+            },
+            "ValidationError": {
+                "properties": {
+                    "loc": {
+                        "items": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "integer"
+                                }
+                            ]
+                        },
+                        "type": "array",
+                        "title": "Location"
+                    },
+                    "msg": {
+                        "type": "string",
+                        "title": "Message"
+                    },
+                    "type": {
+                        "type": "string",
+                        "title": "Error Type"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "loc",
+                    "msg",
+                    "type"
+                ],
+                "title": "ValidationError"
+            },
+            "WorkflowInfo": {
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "title": "Name",
+                        "description": "工作流名称"
+                    },
+                    "type": {
+                        "type": "string",
+                        "title": "Type",
+                        "description": "工作流类型"
+                    },
+                    "nodes_count": {
+                        "type": "integer",
+                        "title": "Nodes Count",
+                        "description": "节点数量"
+                    },
+                    "input_params": {
+                        "additionalProperties": true,
+                        "type": "object",
+                        "title": "Input Params",
+                        "description": "输入参数定义"
+                    },
+                    "description": {
+                        "type": "string",
+                        "title": "Description",
+                        "description": "工作流描述"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "name",
+                    "type",
+                    "nodes_count",
+                    "input_params",
+                    "description"
+                ],
+                "title": "WorkflowInfo",
+                "description": "Workflow信息模型"
+            },
+            "WorkflowListResponse": {
+                "properties": {
+                    "workflows": {
+                        "items": {
+                            "$ref": "#/components/schemas/WorkflowInfo"
+                        },
+                        "type": "array",
+                        "title": "Workflows",
+                        "description": "工作流列表"
+                    },
+                    "total": {
+                        "type": "integer",
+                        "title": "Total",
+                        "description": "总数量"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "workflows",
+                    "total"
+                ],
+                "title": "WorkflowListResponse",
+                "description": "Workflow列表响应模型"
+            },
+            "WorkflowUploadRequest": {
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "maxLength": 100,
+                        "minLength": 1,
+                        "title": "Name",
+                        "description": "工作流名称"
+                    },
+                    "workflow_data": {
+                        "additionalProperties": true,
+                        "type": "object",
+                        "title": "Workflow Data",
+                        "description": "工作流JSON数据"
+                    },
+                    "description": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Description",
+                        "description": "工作流描述"
+                    },
+                    "overwrite": {
+                        "type": "boolean",
+                        "title": "Overwrite",
+                        "description": "是否覆盖已存在的工作流",
+                        "default": false
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "name",
+                    "workflow_data"
+                ],
+                "title": "WorkflowUploadRequest",
+                "description": "Workflow上传请求模型"
+            }
+        }
+    }
+}

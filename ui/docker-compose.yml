@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  # 1. Next.js 前端全栈容器
+  frontend:
+    build:
+      context: ./ui
+      dockerfile: Dockerfile
+    container_name: sea-aquarium-frontend
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./ui:/app
+      - /app/node_modules
+      - /app/.next
+    environment:
+      # 告诉 Next.js 数据库在哪里 (db 是下面定义的服务名)
+      - DATABASE_URL=postgresql://postgres:sea_password@db:5432/sea_aquarium?schema=public
+    depends_on:
+      - db
+    restart: always
+
+  # 2. PostgreSQL 数据库容器 (新增!)
+  db:
+    image: postgres:15-alpine
+    container_name: sea-aquarium-db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: sea_password
+      POSTGRES_DB: sea_aquarium
+    ports:
+      - "5432:5432" # 暴露端口，方便你用数据库软件(如DBeaver)连接查看
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:

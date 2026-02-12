@@ -1,0 +1,1325 @@
+0 verbose cli D:\Nodejs\node.exe D:\Nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@10.2.3
+2 info using node@v18.19.0
+3 timing npm:load:whichnode Completed in 1ms
+4 timing config:load:defaults Completed in 3ms
+5 timing config:load:file:D:\Nodejs\node_modules\npm\npmrc Completed in 1ms
+6 timing config:load:builtin Completed in 1ms
+7 timing config:load:cli Completed in 1ms
+8 timing config:load:env Completed in 1ms
+9 timing config:load:file:D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\.npmrc Completed in 0ms
+10 timing config:load:project Completed in 1ms
+11 timing config:load:file:C:\Users\Promise‘v\.npmrc Completed in 0ms
+12 timing config:load:user Completed in 0ms
+13 timing config:load:file:D:\Nodejs\node_global\etc\npmrc Completed in 0ms
+14 timing config:load:global Completed in 0ms
+15 timing config:load:setEnvs Completed in 0ms
+16 timing config:load Completed in 8ms
+17 timing npm:load:configload Completed in 8ms
+18 timing config:load:flatten Completed in 2ms
+19 timing npm:load:mkdirpcache Completed in 0ms
+20 timing npm:load:mkdirplogs Completed in 0ms
+21 verbose title npm install
+22 verbose argv "install"
+23 timing npm:load:setTitle Completed in 1ms
+24 timing npm:load:display Completed in 0ms
+25 verbose logfile logs-max:10 dir:D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\.npm-cache\_logs\2026-02-07T07_48_59_037Z-
+26 verbose logfile D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\.npm-cache\_logs\2026-02-07T07_48_59_037Z-debug-0.log
+27 timing npm:load:logFile Completed in 8ms
+28 timing npm:load:timers Completed in 0ms
+29 timing npm:load:configScope Completed in 0ms
+30 timing npm:load Completed in 45ms
+31 timing arborist:ctor Completed in 0ms
+32 silly logfile done cleaning log files
+33 timing idealTree:init Completed in 301ms
+34 timing idealTree:userRequests Completed in 0ms
+35 silly idealTree buildDeps
+36 silly fetch manifest image-size@^1.1.1
+37 timing arborist:ctor Completed in 0ms
+38 http fetch GET 200 https://registry.npmjs.org/image-size 392ms (cache miss)
+39 silly placeDep ROOT image-size@1.2.1 OK for: sea-aquarium-frontend@1.0.1 want: ^1.1.1
+40 silly fetch manifest queue@6.0.2
+41 http fetch GET 200 https://registry.npmjs.org/queue 85ms (cache miss)
+42 timing idealTree:#root Completed in 488ms
+43 silly placeDep ROOT queue@6.0.2 OK for: image-size@1.2.1 want: 6.0.2
+44 timing idealTree:node_modules/image-size Completed in 2ms
+45 timing idealTree:node_modules/queue Completed in 0ms
+46 timing idealTree:buildDeps Completed in 491ms
+47 timing idealTree:fixDepFlags Completed in 2ms
+48 warn EBADENGINE Unsupported engine {
+48 warn EBADENGINE   package: '@aws-sdk/types@3.973.1',
+48 warn EBADENGINE   required: { node: '>=20.0.0' },
+48 warn EBADENGINE   current: { node: 'v18.19.0', npm: '10.2.3' }
+48 warn EBADENGINE }
+49 warn EBADENGINE Unsupported engine {
+49 warn EBADENGINE   package: '@aws-sdk/util-locate-window@3.965.4',
+49 warn EBADENGINE   required: { node: '>=20.0.0' },
+49 warn EBADENGINE   current: { node: 'v18.19.0', npm: '10.2.3' }
+49 warn EBADENGINE }
+50 timing idealTree Completed in 799ms
+51 timing reify:loadTrees Completed in 801ms
+52 timing reify:diffTrees Completed in 23ms
+53 silly reify moves {}
+54 timing reify:retireShallow Completed in 0ms
+55 timing reify:createSparse Completed in 9ms
+56 timing reify:loadBundles Completed in 0ms
+57 silly audit bulk request {
+57 silly audit   '@alloc/quick-lru': [ '5.2.0' ],
+57 silly audit   '@auth/core': [ '0.41.0' ],
+57 silly audit   '@aws-crypto/crc32': [ '5.2.0' ],
+57 silly audit   '@aws-crypto/crc32c': [ '5.2.0' ],
+57 silly audit   '@aws-crypto/sha1-browser': [ '5.2.0' ],
+57 silly audit   '@smithy/is-array-buffer': [ '2.2.0', '3.0.0' ],
+57 silly audit   '@smithy/util-buffer-from': [ '2.2.0', '3.0.0' ],
+57 silly audit   '@smithy/util-utf8': [ '2.3.0', '3.0.0' ],
+57 silly audit   '@aws-crypto/sha256-browser': [ '5.2.0' ],
+57 silly audit   '@aws-crypto/sha256-js': [ '5.2.0' ],
+57 silly audit   '@aws-crypto/supports-web-crypto': [ '5.2.0' ],
+57 silly audit   '@aws-crypto/util': [ '5.2.0' ],
+57 silly audit   '@aws-sdk/client-s3': [ '3.600.0' ],
+57 silly audit   '@aws-sdk/types': [ '3.598.0', '3.973.1' ],
+57 silly audit   '@smithy/types': [ '3.7.2', '4.12.0' ],
+57 silly audit   '@aws-sdk/client-sso': [ '3.598.0' ],
+57 silly audit   '@aws-sdk/client-sso-oidc': [ '3.600.0' ],
+57 silly audit   '@aws-sdk/client-sts': [ '3.600.0' ],
+57 silly audit   '@aws-sdk/core': [ '3.598.0' ],
+57 silly audit   '@aws-sdk/credential-provider-env': [ '3.598.0' ],
+57 silly audit   '@aws-sdk/credential-provider-http': [ '3.598.0' ],
+57 silly audit   '@aws-sdk/credential-provider-ini': [ '3.598.0' ],
+57 silly audit   '@aws-sdk/credential-provider-node': [ '3.600.0' ],
+57 silly audit   '@aws-sdk/credential-provider-process': [ '3.598.0' ],
+57 silly audit   '@aws-sdk/credential-provider-sso': [ '3.598.0' ],
+57 silly audit   '@aws-sdk/credential-provider-web-identity': [ '3.598.0' ],
+57 silly audit   '@aws-sdk/middleware-bucket-endpoint': [ '3.598.0' ],
+57 silly audit   '@aws-sdk/middleware-expect-continue': [ '3.598.0' ],
+57 silly audit   '@aws-sdk/middleware-flexible-checksums': [ '3.598.0' ],
+57 silly audit   '@aws-sdk/middleware-host-header': [ '3.598.0' ],
+57 silly audit   '@aws-sdk/middleware-location-constraint': [ '3.598.0' ],
+57 silly audit   '@aws-sdk/middleware-logger': [ '3.598.0' ],
+57 silly audit   '@aws-sdk/middleware-recursion-detection': [ '3.598.0' ],
+57 silly audit   '@aws-sdk/middleware-sdk-s3': [ '3.598.0' ],
+57 silly audit   '@aws-sdk/middleware-signing': [ '3.598.0' ],
+57 silly audit   '@aws-sdk/middleware-ssec': [ '3.598.0' ],
+57 silly audit   '@aws-sdk/middleware-user-agent': [ '3.598.0' ],
+57 silly audit   '@aws-sdk/region-config-resolver': [ '3.598.0' ],
+57 silly audit   '@aws-sdk/signature-v4-multi-region': [ '3.598.0' ],
+57 silly audit   '@aws-sdk/token-providers': [ '3.598.0' ],
+57 silly audit   '@aws-sdk/util-arn-parser': [ '3.568.0' ],
+57 silly audit   '@aws-sdk/util-endpoints': [ '3.598.0' ],
+57 silly audit   '@aws-sdk/util-locate-window': [ '3.965.4' ],
+57 silly audit   '@aws-sdk/util-user-agent-browser': [ '3.598.0' ],
+57 silly audit   '@aws-sdk/util-user-agent-node': [ '3.598.0' ],
+57 silly audit   '@aws-sdk/xml-builder': [ '3.598.0' ],
+57 silly audit   '@babel/runtime': [ '7.28.4' ],
+57 silly audit   '@emnapi/core': [ '1.7.0' ],
+57 silly audit   '@emnapi/runtime': [ '1.7.0' ],
+57 silly audit   '@emnapi/wasi-threads': [ '1.1.0' ],
+57 silly audit   '@eslint-community/eslint-utils': [ '4.9.0' ],
+57 silly audit   '@eslint-community/regexpp': [ '4.12.2' ],
+57 silly audit   '@eslint/eslintrc': [ '2.1.4' ],
+57 silly audit   '@eslint/js': [ '8.57.1' ],
+57 silly audit   '@floating-ui/core': [ '1.7.3' ],
+57 silly audit   '@floating-ui/dom': [ '1.7.4' ],
+57 silly audit   '@floating-ui/react-dom': [ '2.1.6' ],
+57 silly audit   '@floating-ui/utils': [ '0.2.10' ],
+57 silly audit   '@hookform/resolvers': [ '5.2.2' ],
+57 silly audit   '@humanwhocodes/config-array': [ '0.13.0' ],
+57 silly audit   '@humanwhocodes/module-importer': [ '1.0.1' ],
+57 silly audit   '@humanwhocodes/object-schema': [ '2.0.3' ],
+57 silly audit   '@img/colour': [ '1.0.0' ],
+57 silly audit   '@img/sharp-darwin-arm64': [ '0.34.5' ],
+57 silly audit   '@img/sharp-darwin-x64': [ '0.34.5' ],
+57 silly audit   '@img/sharp-libvips-darwin-arm64': [ '1.2.4' ],
+57 silly audit   '@img/sharp-libvips-darwin-x64': [ '1.2.4' ],
+57 silly audit   '@img/sharp-libvips-linux-arm': [ '1.2.4' ],
+57 silly audit   '@img/sharp-libvips-linux-arm64': [ '1.2.4' ],
+57 silly audit   '@img/sharp-libvips-linux-ppc64': [ '1.2.4' ],
+57 silly audit   '@img/sharp-libvips-linux-riscv64': [ '1.2.4' ],
+57 silly audit   '@img/sharp-libvips-linux-s390x': [ '1.2.4' ],
+57 silly audit   '@img/sharp-libvips-linux-x64': [ '1.2.4' ],
+57 silly audit   '@img/sharp-libvips-linuxmusl-arm64': [ '1.2.4' ],
+57 silly audit   '@img/sharp-libvips-linuxmusl-x64': [ '1.2.4' ],
+57 silly audit   '@img/sharp-linux-arm': [ '0.34.5' ],
+57 silly audit   '@img/sharp-linux-arm64': [ '0.34.5' ],
+57 silly audit   '@img/sharp-linux-ppc64': [ '0.34.5' ],
+57 silly audit   '@img/sharp-linux-riscv64': [ '0.34.5' ],
+57 silly audit   '@img/sharp-linux-s390x': [ '0.34.5' ],
+57 silly audit   '@img/sharp-linux-x64': [ '0.34.5' ],
+57 silly audit   '@img/sharp-linuxmusl-arm64': [ '0.34.5' ],
+57 silly audit   '@img/sharp-linuxmusl-x64': [ '0.34.5' ],
+57 silly audit   '@img/sharp-wasm32': [ '0.34.5' ],
+57 silly audit   '@img/sharp-win32-arm64': [ '0.34.5' ],
+57 silly audit   '@img/sharp-win32-ia32': [ '0.34.5' ],
+57 silly audit   '@img/sharp-win32-x64': [ '0.34.5' ],
+57 silly audit   '@isaacs/cliui': [ '8.0.2' ],
+57 silly audit   'ansi-regex': [ '6.2.2', '5.0.1' ],
+57 silly audit   'strip-ansi': [ '7.1.2', '6.0.1' ],
+57 silly audit   '@jridgewell/gen-mapping': [ '0.3.13' ],
+57 silly audit   '@jridgewell/resolve-uri': [ '3.1.2' ],
+57 silly audit   '@jridgewell/sourcemap-codec': [ '1.5.5' ],
+57 silly audit   '@jridgewell/trace-mapping': [ '0.3.31' ],
+57 silly audit   '@napi-rs/wasm-runtime': [ '0.2.12' ],
+57 silly audit   '@next/env': [ '15.5.7' ],
+57 silly audit   '@next/eslint-plugin-next': [ '15.5.6' ],
+57 silly audit   '@next/swc-darwin-arm64': [ '15.5.7' ],
+57 silly audit   '@next/swc-darwin-x64': [ '15.5.7' ],
+57 silly audit   '@next/swc-linux-arm64-gnu': [ '15.5.7' ],
+57 silly audit   '@next/swc-linux-arm64-musl': [ '15.5.7' ],
+57 silly audit   '@next/swc-linux-x64-gnu': [ '15.5.7' ],
+57 silly audit   '@next/swc-linux-x64-musl': [ '15.5.7' ],
+57 silly audit   '@next/swc-win32-arm64-msvc': [ '15.5.7' ],
+57 silly audit   '@next/swc-win32-x64-msvc': [ '15.5.7' ],
+57 silly audit   '@nodelib/fs.scandir': [ '2.1.5' ],
+57 silly audit   '@nodelib/fs.stat': [ '2.0.5' ],
+57 silly audit   '@nodelib/fs.walk': [ '1.2.8' ],
+57 silly audit   '@nolyfill/is-core-module': [ '1.0.39' ],
+57 silly audit   '@panva/hkdf': [ '1.2.1' ],
+57 silly audit   '@pkgjs/parseargs': [ '0.11.0' ],
+57 silly audit   '@prisma/client': [ '5.22.0' ],
+57 silly audit   '@prisma/debug': [ '5.22.0' ],
+57 silly audit   '@prisma/engines': [ '5.22.0' ],
+57 silly audit   '@prisma/engines-version': [ '5.22.0-44.605197351a3c8bdd595af2d2a9bc3025bca48ea2' ],
+57 silly audit   '@prisma/fetch-engine': [ '5.22.0' ],
+57 silly audit   '@prisma/get-platform': [ '5.22.0' ],
+57 silly audit   '@radix-ui/number': [ '1.1.1' ],
+57 silly audit   '@radix-ui/primitive': [ '1.1.3' ],
+57 silly audit   '@radix-ui/react-arrow': [ '1.1.7' ],
+57 silly audit   '@radix-ui/react-avatar': [ '1.1.11' ],
+57 silly audit   '@radix-ui/react-context': [ '1.1.3', '1.1.2' ],
+57 silly audit   '@radix-ui/react-primitive': [ '2.1.4', '2.1.3' ],
+57 silly audit   '@radix-ui/react-collection': [ '1.1.7' ],
+57 silly audit   '@radix-ui/react-slot': [ '1.2.3', '1.2.4' ],
+57 silly audit   '@radix-ui/react-compose-refs': [ '1.1.2' ],
+57 silly audit   '@radix-ui/react-dialog': [ '1.1.15' ],
+57 silly audit   '@radix-ui/react-direction': [ '1.1.1' ],
+57 silly audit   '@radix-ui/react-dismissable-layer': [ '1.1.11' ],
+57 silly audit   '@radix-ui/react-dropdown-menu': [ '2.1.16' ],
+57 silly audit   '@radix-ui/react-focus-guards': [ '1.1.3' ],
+57 silly audit   '@radix-ui/react-focus-scope': [ '1.1.7' ],
+57 silly audit   '@radix-ui/react-id': [ '1.1.1' ],
+57 silly audit   '@radix-ui/react-label': [ '2.1.8' ],
+57 silly audit   '@radix-ui/react-menu': [ '2.1.16' ],
+57 silly audit   '@radix-ui/react-popper': [ '1.2.8' ],
+57 silly audit   '@radix-ui/react-portal': [ '1.1.9' ],
+57 silly audit   '@radix-ui/react-presence': [ '1.1.5' ],
+57 silly audit   '@radix-ui/react-roving-focus': [ '1.1.11' ],
+57 silly audit   '@radix-ui/react-scroll-area': [ '1.2.10' ],
+57 silly audit   '@radix-ui/react-select': [ '2.2.6' ],
+57 silly audit   '@radix-ui/react-slider': [ '1.3.6' ],
+57 silly audit   '@radix-ui/react-switch': [ '1.2.6' ],
+57 silly audit   '@radix-ui/react-tabs': [ '1.1.13' ],
+57 silly audit   '@radix-ui/react-toast': [ '1.2.15' ],
+57 silly audit   '@radix-ui/react-tooltip': [ '1.2.8' ],
+57 silly audit   '@radix-ui/react-use-callback-ref': [ '1.1.1' ],
+57 silly audit   '@radix-ui/react-use-controllable-state': [ '1.2.2' ],
+57 silly audit   '@radix-ui/react-use-effect-event': [ '0.0.2' ],
+57 silly audit   '@radix-ui/react-use-escape-keydown': [ '1.1.1' ],
+57 silly audit   '@radix-ui/react-use-is-hydrated': [ '0.1.0' ],
+57 silly audit   '@radix-ui/react-use-layout-effect': [ '1.1.1' ],
+57 silly audit   '@radix-ui/react-use-previous': [ '1.1.1' ],
+57 silly audit   '@radix-ui/react-use-rect': [ '1.1.1' ],
+57 silly audit   '@radix-ui/react-use-size': [ '1.1.1' ],
+57 silly audit   '@radix-ui/react-visually-hidden': [ '1.2.3' ],
+57 silly audit   '@radix-ui/rect': [ '1.1.1' ],
+57 silly audit   '@rtsao/scc': [ '1.1.0' ],
+57 silly audit   '@rushstack/eslint-patch': [ '1.15.0' ],
+57 silly audit   '@smithy/abort-controller': [ '3.1.9' ],
+57 silly audit   '@smithy/chunked-blob-reader': [ '4.0.0' ],
+57 silly audit   '@smithy/chunked-blob-reader-native': [ '3.0.1' ],
+57 silly audit   '@smithy/config-resolver': [ '3.0.13' ],
+57 silly audit   '@smithy/core': [ '2.5.7' ],
+57 silly audit   '@smithy/credential-provider-imds': [ '3.2.8' ],
+57 silly audit   '@smithy/eventstream-codec': [ '3.1.10' ],
+57 silly audit   '@smithy/eventstream-serde-browser': [ '3.0.14' ],
+57 silly audit   '@smithy/eventstream-serde-config-resolver': [ '3.0.11' ],
+57 silly audit   '@smithy/eventstream-serde-node': [ '3.0.13' ],
+57 silly audit   '@smithy/eventstream-serde-universal': [ '3.0.13' ],
+57 silly audit   '@smithy/fetch-http-handler': [ '3.2.9', '4.1.3' ],
+57 silly audit   '@smithy/hash-blob-browser': [ '3.1.10' ],
+57 silly audit   '@smithy/hash-node': [ '3.0.11' ],
+57 silly audit   '@smithy/hash-stream-node': [ '3.1.10' ],
+57 silly audit   '@smithy/invalid-dependency': [ '3.0.11' ],
+57 silly audit   '@smithy/md5-js': [ '3.0.11' ],
+57 silly audit   '@smithy/middleware-content-length': [ '3.0.13' ],
+57 silly audit   '@smithy/middleware-endpoint': [ '3.2.8' ],
+57 silly audit   '@smithy/middleware-retry': [ '3.0.34' ],
+57 silly audit   uuid: [ '9.0.1', '13.0.0' ],
+57 silly audit   '@smithy/middleware-serde': [ '3.0.11' ],
+57 silly audit   '@smithy/middleware-stack': [ '3.0.11' ],
+57 silly audit   '@smithy/node-config-provider': [ '3.1.12' ],
+57 silly audit   '@smithy/node-http-handler': [ '3.3.3' ],
+57 silly audit   '@smithy/property-provider': [ '3.1.11' ],
+57 silly audit   '@smithy/protocol-http': [ '4.1.8' ],
+57 silly audit   '@smithy/querystring-builder': [ '3.0.11' ],
+57 silly audit   '@smithy/querystring-parser': [ '3.0.11' ],
+57 silly audit   '@smithy/service-error-classification': [ '3.0.11' ],
+57 silly audit   '@smithy/shared-ini-file-loader': [ '3.1.12' ],
+57 silly audit   '@smithy/signature-v4': [ '3.1.2' ],
+57 silly audit   '@smithy/smithy-client': [ '3.7.0' ],
+57 silly audit   '@smithy/url-parser': [ '3.0.11' ],
+57 silly audit   '@smithy/util-base64': [ '3.0.0' ],
+57 silly audit   '@smithy/util-body-length-browser': [ '3.0.0' ],
+57 silly audit   '@smithy/util-body-length-node': [ '3.0.0' ],
+57 silly audit   '@smithy/util-config-provider': [ '3.0.0' ],
+57 silly audit   '@smithy/util-defaults-mode-browser': [ '3.0.34' ],
+57 silly audit   '@smithy/util-defaults-mode-node': [ '3.0.34' ],
+57 silly audit   '@smithy/util-endpoints': [ '2.1.7' ],
+57 silly audit   '@smithy/util-hex-encoding': [ '3.0.0' ],
+57 silly audit   '@smithy/util-middleware': [ '3.0.11' ],
+57 silly audit   '@smithy/util-retry': [ '3.0.11' ],
+57 silly audit   '@smithy/util-stream': [ '3.3.4' ],
+57 silly audit   '@smithy/util-uri-escape': [ '3.0.0' ],
+57 silly audit   '@smithy/util-waiter': [ '3.2.0' ],
+57 silly audit   '@standard-schema/utils': [ '0.3.0' ],
+57 silly audit   '@swc/helpers': [ '0.5.15' ],
+57 silly audit   '@tybys/wasm-util': [ '0.10.1' ],
+57 silly audit   '@types/bcryptjs': [ '3.0.0' ],
+57 silly audit   '@types/debug': [ '4.1.12' ],
+57 silly audit   '@types/eslint': [ '9.6.1' ],
+57 silly audit   '@types/estree': [ '1.0.8' ],
+57 silly audit   '@types/estree-jsx': [ '1.0.5' ],
+57 silly audit   '@types/hast': [ '3.0.4' ],
+57 silly audit   '@types/json-schema': [ '7.0.15' ],
+57 silly audit   '@types/json5': [ '0.0.29' ],
+57 silly audit   '@types/katex': [ '0.16.7' ],
+57 silly audit   '@types/mdast': [ '4.0.4' ],
+57 silly audit   '@types/ms': [ '2.1.0' ],
+57 silly audit   '@types/node': [ '22.19.1' ],
+57 silly audit   '@types/nprogress': [ '0.2.3' ],
+57 silly audit   '@types/prismjs': [ '1.26.5' ],
+57 silly audit   '@types/prop-types': [ '15.7.15' ],
+57 silly audit   '@types/react': [ '18.3.26' ],
+57 silly audit   '@types/react-dom': [ '18.3.7' ],
+57 silly audit   '@types/react-syntax-highlighter': [ '15.5.13' ],
+57 silly audit   '@types/unist': [ '3.0.3', '2.0.11' ],
+57 silly audit   '@types/uuid': [ '11.0.0' ],
+57 silly audit   '@typescript-eslint/eslint-plugin': [ '8.46.4' ],
+57 silly audit   ignore: [ '7.0.5', '5.3.2' ],
+57 silly audit   '@typescript-eslint/parser': [ '8.46.4' ],
+57 silly audit   '@typescript-eslint/project-service': [ '8.46.4' ],
+57 silly audit   '@typescript-eslint/scope-manager': [ '8.46.4' ],
+57 silly audit   '@typescript-eslint/tsconfig-utils': [ '8.46.4' ],
+57 silly audit   '@typescript-eslint/type-utils': [ '8.46.4' ],
+57 silly audit   '@typescript-eslint/types': [ '8.46.4' ],
+57 silly audit   '@typescript-eslint/typescript-estree': [ '8.46.4' ],
+57 silly audit   'brace-expansion': [ '2.0.2', '1.1.12' ],
+57 silly audit   'fast-glob': [ '3.3.3', '3.3.1' ],
+57 silly audit   'glob-parent': [ '5.1.2', '6.0.2' ],
+57 silly audit   minimatch: [ '9.0.5', '3.1.2' ],
+57 silly audit   '@typescript-eslint/utils': [ '8.46.4' ],
+57 silly audit   '@typescript-eslint/visitor-keys': [ '8.46.4' ],
+57 silly audit   'eslint-visitor-keys': [ '4.2.1', '3.4.3' ],
+57 silly audit   '@ungap/structured-clone': [ '1.3.0' ],
+57 silly audit   '@unrs/resolver-binding-android-arm-eabi': [ '1.11.1' ],
+57 silly audit   '@unrs/resolver-binding-android-arm64': [ '1.11.1' ],
+57 silly audit   '@unrs/resolver-binding-darwin-arm64': [ '1.11.1' ],
+57 silly audit   '@unrs/resolver-binding-darwin-x64': [ '1.11.1' ],
+57 silly audit   '@unrs/resolver-binding-freebsd-x64': [ '1.11.1' ],
+57 silly audit   '@unrs/resolver-binding-linux-arm-gnueabihf': [ '1.11.1' ],
+57 silly audit   '@unrs/resolver-binding-linux-arm-musleabihf': [ '1.11.1' ],
+57 silly audit   '@unrs/resolver-binding-linux-arm64-gnu': [ '1.11.1' ],
+57 silly audit   '@unrs/resolver-binding-linux-arm64-musl': [ '1.11.1' ],
+57 silly audit   '@unrs/resolver-binding-linux-ppc64-gnu': [ '1.11.1' ],
+57 silly audit   '@unrs/resolver-binding-linux-riscv64-gnu': [ '1.11.1' ],
+57 silly audit   '@unrs/resolver-binding-linux-riscv64-musl': [ '1.11.1' ],
+57 silly audit   '@unrs/resolver-binding-linux-s390x-gnu': [ '1.11.1' ],
+57 silly audit   '@unrs/resolver-binding-linux-x64-gnu': [ '1.11.1' ],
+57 silly audit   '@unrs/resolver-binding-linux-x64-musl': [ '1.11.1' ],
+57 silly audit   '@unrs/resolver-binding-wasm32-wasi': [ '1.11.1' ],
+57 silly audit   '@unrs/resolver-binding-win32-arm64-msvc': [ '1.11.1' ],
+57 silly audit   '@unrs/resolver-binding-win32-ia32-msvc': [ '1.11.1' ],
+57 silly audit   '@unrs/resolver-binding-win32-x64-msvc': [ '1.11.1' ],
+57 silly audit   acorn: [ '8.15.0' ],
+57 silly audit   'acorn-jsx': [ '5.3.2' ],
+57 silly audit   ajv: [ '6.12.6' ],
+57 silly audit   'ansi-styles': [ '4.3.0', '6.2.3' ],
+57 silly audit   'any-promise': [ '1.3.0' ],
+57 silly audit   anymatch: [ '3.1.3' ],
+57 silly audit   arg: [ '5.0.2' ],
+57 silly audit   argparse: [ '2.0.1' ],
+57 silly audit   'aria-hidden': [ '1.2.6' ],
+57 silly audit   'aria-query': [ '5.3.2' ],
+57 silly audit   'array-buffer-byte-length': [ '1.0.2' ],
+57 silly audit   'array-includes': [ '3.1.9' ],
+57 silly audit   'array.prototype.findlast': [ '1.2.5' ],
+57 silly audit   'array.prototype.findlastindex': [ '1.2.6' ],
+57 silly audit   'array.prototype.flat': [ '1.3.3' ],
+57 silly audit   'array.prototype.flatmap': [ '1.3.3' ],
+57 silly audit   'array.prototype.tosorted': [ '1.1.4' ],
+57 silly audit   'arraybuffer.prototype.slice': [ '1.0.4' ],
+57 silly audit   'ast-types-flow': [ '0.0.8' ],
+57 silly audit   'async-function': [ '1.0.0' ],
+57 silly audit   autoprefixer: [ '10.4.22' ],
+57 silly audit   'available-typed-arrays': [ '1.0.7' ],
+57 silly audit   'axe-core': [ '4.11.0' ],
+57 silly audit   'axobject-query': [ '4.1.0' ],
+57 silly audit   bail: [ '2.0.2' ],
+57 silly audit   'balanced-match': [ '1.0.2' ],
+57 silly audit   'baseline-browser-mapping': [ '2.8.26' ],
+57 silly audit   bcryptjs: [ '3.0.3' ],
+57 silly audit   'binary-extensions': [ '2.3.0' ],
+57 silly audit   bowser: [ '2.13.1' ],
+57 silly audit   braces: [ '3.0.3' ],
+57 silly audit   browserslist: [ '4.28.0' ],
+57 silly audit   'call-bind': [ '1.0.8' ],
+57 silly audit   'call-bind-apply-helpers': [ '1.0.2' ],
+57 silly audit   'call-bound': [ '1.0.4' ],
+57 silly audit   callsites: [ '3.1.0' ],
+57 silly audit   'camelcase-css': [ '2.0.1' ],
+57 silly audit   'caniuse-lite': [ '1.0.30001754' ],
+57 silly audit   ccount: [ '2.0.1' ],
+57 silly audit   chalk: [ '4.1.2' ],
+57 silly audit   'character-entities': [ '2.0.2' ],
+57 silly audit   'character-entities-html4': [ '2.1.0' ],
+57 silly audit   'character-entities-legacy': [ '3.0.0' ],
+57 silly audit   'character-reference-invalid': [ '2.0.1' ],
+57 silly audit   chokidar: [ '3.6.0' ],
+57 silly audit   'class-variance-authority': [ '0.7.1' ],
+57 silly audit   'client-only': [ '0.0.1' ],
+57 silly audit   clsx: [ '2.1.1' ],
+57 silly audit   'color-convert': [ '2.0.1' ],
+57 silly audit   'color-name': [ '1.1.4' ],
+57 silly audit   'comma-separated-tokens': [ '2.0.3' ],
+57 silly audit   commander: [ '4.1.1', '8.3.0' ],
+57 silly audit   'concat-map': [ '0.0.1' ],
+57 silly audit   'cross-spawn': [ '7.0.6' ],
+57 silly audit   cssesc: [ '3.0.0' ],
+57 silly audit   csstype: [ '3.1.3' ],
+57 silly audit   'damerau-levenshtein': [ '1.0.8' ],
+57 silly audit   'data-view-buffer': [ '1.0.2' ],
+57 silly audit   'data-view-byte-length': [ '1.0.2' ],
+57 silly audit   'data-view-byte-offset': [ '1.0.1' ],
+57 silly audit   'date-fns': [ '4.1.0' ],
+57 silly audit   debug: [ '4.4.3', '3.2.7' ],
+57 silly audit   'decode-named-character-reference': [ '1.2.0' ],
+57 silly audit   'deep-is': [ '0.1.4' ],
+57 silly audit   'define-data-property': [ '1.1.4' ],
+57 silly audit   'define-properties': [ '1.2.1' ],
+57 silly audit   dequal: [ '2.0.3' ],
+57 silly audit   'detect-libc': [ '2.1.2' ],
+57 silly audit   'detect-node-es': [ '1.1.0' ],
+57 silly audit   devlop: [ '1.1.0' ],
+57 silly audit   didyoumean: [ '1.2.2' ],
+57 silly audit   dlv: [ '1.1.3' ],
+57 silly audit   doctrine: [ '3.0.0', '2.1.0' ],
+57 silly audit   'dunder-proto': [ '1.0.1' ],
+57 silly audit   eastasianwidth: [ '0.2.0' ],
+57 silly audit   'electron-to-chromium': [ '1.5.250' ],
+57 silly audit   'emoji-regex': [ '9.2.2', '8.0.0' ],
+57 silly audit   entities: [ '6.0.1' ],
+57 silly audit   'es-abstract': [ '1.24.0' ],
+57 silly audit   'es-define-property': [ '1.0.1' ],
+57 silly audit   'es-errors': [ '1.3.0' ],
+57 silly audit   'es-iterator-helpers': [ '1.2.1' ],
+57 silly audit   'es-object-atoms': [ '1.1.1' ],
+57 silly audit   'es-set-tostringtag': [ '2.1.0' ],
+57 silly audit   'es-shim-unscopables': [ '1.1.0' ],
+57 silly audit   'es-to-primitive': [ '1.3.0' ],
+57 silly audit   escalade: [ '3.2.0' ],
+57 silly audit   'escape-string-regexp': [ '4.0.0', '5.0.0' ],
+57 silly audit   eslint: [ '8.57.1' ],
+57 silly audit   'eslint-config-next': [ '15.5.6' ],
+57 silly audit   'eslint-import-resolver-node': [ '0.3.9' ],
+57 silly audit   'eslint-import-resolver-typescript': [ '3.10.1' ],
+57 silly audit   'eslint-module-utils': [ '2.12.1' ],
+57 silly audit   'eslint-plugin-import': [ '2.32.0' ],
+57 silly audit   semver: [ '6.3.1', '7.7.3' ],
+57 silly audit   'eslint-plugin-jsx-a11y': [ '6.10.2' ],
+57 silly audit   'eslint-plugin-react': [ '7.37.5' ],
+57 silly audit   'eslint-plugin-react-hooks': [ '5.2.0' ],
+57 silly audit   resolve: [ '2.0.0-next.5', '1.22.11' ],
+57 silly audit   'eslint-scope': [ '7.2.2' ],
+57 silly audit   espree: [ '9.6.1' ],
+57 silly audit   esquery: [ '1.6.0' ],
+57 silly audit   esrecurse: [ '4.3.0' ],
+57 silly audit   estraverse: [ '5.3.0' ],
+57 silly audit   'estree-util-is-identifier-name': [ '3.0.0' ],
+57 silly audit   esutils: [ '2.0.3' ],
+57 silly audit   extend: [ '3.0.2' ],
+57 silly audit   'fast-deep-equal': [ '3.1.3' ],
+57 silly audit   'fast-json-stable-stringify': [ '2.1.0' ],
+57 silly audit   'fast-levenshtein': [ '2.0.6' ],
+57 silly audit   'fast-xml-parser': [ '4.2.5' ],
+57 silly audit   fastq: [ '1.19.1' ],
+57 silly audit   fault: [ '1.0.4' ],
+57 silly audit   'file-entry-cache': [ '6.0.1' ],
+57 silly audit   'fill-range': [ '7.1.1' ],
+57 silly audit   'find-up': [ '5.0.0' ],
+57 silly audit   'flat-cache': [ '3.2.0' ],
+57 silly audit   flatted: [ '3.3.3' ],
+57 silly audit   'for-each': [ '0.3.5' ],
+57 silly audit   'foreground-child': [ '3.3.1' ],
+57 silly audit   format: [ '0.2.2' ],
+57 silly audit   'fraction.js': [ '5.3.4' ],
+57 silly audit   'fs.realpath': [ '1.0.0' ],
+57 silly audit   fsevents: [ '2.3.3' ],
+57 silly audit   'function-bind': [ '1.1.2' ],
+57 silly audit   'function.prototype.name': [ '1.1.8' ],
+57 silly audit   'functions-have-names': [ '1.2.3' ],
+57 silly audit   'generator-function': [ '2.0.1' ],
+57 silly audit   'get-intrinsic': [ '1.3.0' ],
+57 silly audit   'get-nonce': [ '1.0.1' ],
+57 silly audit   'get-proto': [ '1.0.1' ],
+57 silly audit   'get-symbol-description': [ '1.1.0' ],
+57 silly audit   'get-tsconfig': [ '4.13.0' ],
+57 silly audit   glob: [ '7.2.3', '10.5.0' ],
+57 silly audit   globals: [ '13.24.0' ],
+57 silly audit   globalthis: [ '1.0.4' ],
+57 silly audit   gopd: [ '1.2.0' ],
+57 silly audit   graphemer: [ '1.4.0' ],
+57 silly audit   'has-bigints': [ '1.1.0' ],
+57 silly audit   'has-flag': [ '4.0.0' ],
+57 silly audit   'has-property-descriptors': [ '1.0.2' ],
+57 silly audit   'has-proto': [ '1.2.0' ],
+57 silly audit   'has-symbols': [ '1.1.0' ],
+57 silly audit   'has-tostringtag': [ '1.0.2' ],
+57 silly audit   hasown: [ '2.0.2' ],
+57 silly audit   'hast-util-from-dom': [ '5.0.1' ],
+57 silly audit   'hast-util-from-html': [ '2.0.3' ],
+57 silly audit   'hast-util-from-html-isomorphic': [ '2.0.0' ],
+57 silly audit   'hast-util-from-parse5': [ '8.0.3' ],
+57 silly audit   'hast-util-is-element': [ '3.0.0' ],
+57 silly audit   'hast-util-parse-selector': [ '4.0.0' ],
+57 silly audit   'hast-util-to-jsx-runtime': [ '2.3.6' ],
+57 silly audit   'hast-util-to-text': [ '4.0.2' ],
+57 silly audit   'hast-util-whitespace': [ '3.0.0' ],
+57 silly audit   hastscript: [ '9.0.1' ],
+57 silly audit   'highlight.js': [ '11.11.1', '10.7.3' ],
+57 silly audit   'highlightjs-vue': [ '1.0.0' ],
+57 silly audit   'html-url-attributes': [ '3.0.1' ],
+57 silly audit   idb: [ '8.0.3' ],
+57 silly audit   'import-fresh': [ '3.3.1' ],
+57 silly audit   imurmurhash: [ '0.1.4' ],
+57 silly audit   inflight: [ '1.0.6' ],
+57 silly audit   inherits: [ '2.0.4' ],
+57 silly audit   'inline-style-parser': [ '0.2.6' ],
+57 silly audit   'internal-slot': [ '1.1.0' ],
+57 silly audit   'is-alphabetical': [ '2.0.1' ],
+57 silly audit   'is-alphanumerical': [ '2.0.1' ],
+57 silly audit   'is-array-buffer': [ '3.0.5' ],
+57 silly audit   'is-async-function': [ '2.1.1' ],
+57 silly audit   'is-bigint': [ '1.1.0' ],
+57 silly audit   'is-binary-path': [ '2.1.0' ],
+57 silly audit   'is-boolean-object': [ '1.2.2' ],
+57 silly audit   'is-bun-module': [ '2.0.0' ],
+57 silly audit   'is-callable': [ '1.2.7' ],
+57 silly audit   'is-core-module': [ '2.16.1' ],
+57 silly audit   'is-data-view': [ '1.0.2' ],
+57 silly audit   'is-date-object': [ '1.1.0' ],
+57 silly audit   'is-decimal': [ '2.0.1' ],
+57 silly audit   'is-extglob': [ '2.1.1' ],
+57 silly audit   'is-finalizationregistry': [ '1.1.1' ],
+57 silly audit   'is-fullwidth-code-point': [ '3.0.0' ],
+57 silly audit   'is-generator-function': [ '1.1.2' ],
+57 silly audit   'is-glob': [ '4.0.3' ],
+57 silly audit   'is-hexadecimal': [ '2.0.1' ],
+57 silly audit   'is-map': [ '2.0.3' ],
+57 silly audit   'is-negative-zero': [ '2.0.3' ],
+57 silly audit   'is-number': [ '7.0.0' ],
+57 silly audit   'is-number-object': [ '1.1.1' ],
+57 silly audit   'is-path-inside': [ '3.0.3' ],
+57 silly audit   'is-plain-obj': [ '4.1.0' ],
+57 silly audit   'is-regex': [ '1.2.1' ],
+57 silly audit   'is-set': [ '2.0.3' ],
+57 silly audit   'is-shared-array-buffer': [ '1.0.4' ],
+57 silly audit   'is-string': [ '1.1.1' ],
+57 silly audit   'is-symbol': [ '1.1.1' ],
+57 silly audit   'is-typed-array': [ '1.1.15' ],
+57 silly audit   'is-weakmap': [ '2.0.2' ],
+57 silly audit   'is-weakref': [ '1.1.1' ],
+57 silly audit   'is-weakset': [ '2.0.4' ],
+57 silly audit   isarray: [ '2.0.5' ],
+57 silly audit   isexe: [ '2.0.0' ],
+57 silly audit   'iterator.prototype': [ '1.1.5' ],
+57 silly audit   jackspeak: [ '3.4.3' ],
+57 silly audit   jiti: [ '1.21.7' ],
+57 silly audit   jose: [ '6.1.3' ],
+57 silly audit   'js-tokens': [ '4.0.0' ],
+57 silly audit   'js-yaml': [ '4.1.1' ],
+57 silly audit   'json-buffer': [ '3.0.1' ],
+57 silly audit   'json-schema-traverse': [ '0.4.1' ],
+57 silly audit   'json-stable-stringify-without-jsonify': [ '1.0.1' ],
+57 silly audit   json5: [ '1.0.2' ],
+57 silly audit   'jsx-ast-utils': [ '3.3.5' ],
+57 silly audit   katex: [ '0.16.25' ],
+57 silly audit   keyv: [ '4.5.4' ],
+57 silly audit   'language-subtag-registry': [ '0.3.23' ],
+57 silly audit   'language-tags': [ '1.0.9' ],
+57 silly audit   levn: [ '0.4.1' ],
+57 silly audit   lilconfig: [ '3.1.3' ],
+57 silly audit   'lines-and-columns': [ '1.2.4' ],
+57 silly audit   'locate-path': [ '6.0.0' ],
+57 silly audit   'lodash.merge': [ '4.6.2' ],
+57 silly audit   'longest-streak': [ '3.1.0' ],
+57 silly audit   'loose-envify': [ '1.4.0' ],
+57 silly audit   lowlight: [ '1.20.0', '3.3.0' ],
+57 silly audit   'lru-cache': [ '10.4.3' ],
+57 silly audit   'lucide-react': [ '0.553.0' ],
+57 silly audit   'markdown-table': [ '3.0.4' ],
+57 silly audit   'math-intrinsics': [ '1.1.0' ],
+57 silly audit   'mdast-util-find-and-replace': [ '3.0.2' ],
+57 silly audit   'mdast-util-from-markdown': [ '2.0.2' ],
+57 silly audit   'mdast-util-gfm': [ '3.1.0' ],
+57 silly audit   'mdast-util-gfm-autolink-literal': [ '2.0.1' ],
+57 silly audit   'mdast-util-gfm-footnote': [ '2.1.0' ],
+57 silly audit   'mdast-util-gfm-strikethrough': [ '2.0.0' ],
+57 silly audit   'mdast-util-gfm-table': [ '2.0.0' ],
+57 silly audit   'mdast-util-gfm-task-list-item': [ '2.0.0' ],
+57 silly audit   'mdast-util-math': [ '3.0.0' ],
+57 silly audit   'mdast-util-mdx-expression': [ '2.0.1' ],
+57 silly audit   'mdast-util-mdx-jsx': [ '3.2.0' ],
+57 silly audit   'mdast-util-mdxjs-esm': [ '2.0.1' ],
+57 silly audit   'mdast-util-phrasing': [ '4.1.0' ],
+57 silly audit   'mdast-util-to-hast': [ '13.2.1' ],
+57 silly audit   'mdast-util-to-markdown': [ '2.1.2' ],
+57 silly audit   'mdast-util-to-string': [ '4.0.0' ],
+57 silly audit   merge2: [ '1.4.1' ],
+57 silly audit   micromark: [ '4.0.2' ],
+57 silly audit   'micromark-core-commonmark': [ '2.0.3' ],
+57 silly audit   'micromark-extension-gfm': [ '3.0.0' ],
+57 silly audit   'micromark-extension-gfm-autolink-literal': [ '2.1.0' ],
+57 silly audit   'micromark-extension-gfm-footnote': [ '2.1.0' ],
+57 silly audit   'micromark-extension-gfm-strikethrough': [ '2.1.0' ],
+57 silly audit   'micromark-extension-gfm-table': [ '2.1.1' ],
+57 silly audit   'micromark-extension-gfm-tagfilter': [ '2.0.0' ],
+57 silly audit   'micromark-extension-gfm-task-list-item': [ '2.1.0' ],
+57 silly audit   'micromark-extension-math': [ '3.1.0' ],
+57 silly audit   'micromark-factory-destination': [ '2.0.1' ],
+57 silly audit   'micromark-factory-label': [ '2.0.1' ],
+57 silly audit   'micromark-factory-space': [ '2.0.1' ],
+57 silly audit   'micromark-factory-title': [ '2.0.1' ],
+57 silly audit   'micromark-factory-whitespace': [ '2.0.1' ],
+57 silly audit   'micromark-util-character': [ '2.1.1' ],
+57 silly audit   'micromark-util-chunked': [ '2.0.1' ],
+57 silly audit   'micromark-util-classify-character': [ '2.0.1' ],
+57 silly audit   'micromark-util-combine-extensions': [ '2.0.1' ],
+57 silly audit   'micromark-util-decode-numeric-character-reference': [ '2.0.2' ],
+57 silly audit   'micromark-util-decode-string': [ '2.0.1' ],
+57 silly audit   'micromark-util-encode': [ '2.0.1' ],
+57 silly audit   'micromark-util-html-tag-name': [ '2.0.1' ],
+57 silly audit   'micromark-util-normalize-identifier': [ '2.0.1' ],
+57 silly audit   'micromark-util-resolve-all': [ '2.0.1' ],
+57 silly audit   'micromark-util-sanitize-uri': [ '2.0.1' ],
+57 silly audit   'micromark-util-subtokenize': [ '2.1.0' ],
+57 silly audit   'micromark-util-symbol': [ '2.0.1' ],
+57 silly audit   'micromark-util-types': [ '2.0.2' ],
+57 silly audit   micromatch: [ '4.0.8' ],
+57 silly audit   minimist: [ '1.2.8' ],
+57 silly audit   minipass: [ '7.1.2' ],
+57 silly audit   ms: [ '2.1.3' ],
+57 silly audit   mz: [ '2.7.0' ],
+57 silly audit   nanoid: [ '3.3.11' ],
+57 silly audit   'napi-postinstall': [ '0.3.4' ],
+57 silly audit   'natural-compare': [ '1.4.0' ],
+57 silly audit   next: [ '15.5.7' ],
+57 silly audit   'next-auth': [ '5.0.0-beta.30' ],
+57 silly audit   postcss: [ '8.4.31', '8.5.6' ],
+57 silly audit   'node-releases': [ '2.0.27' ],
+57 silly audit   'normalize-path': [ '3.0.0' ],
+57 silly audit   'normalize-range': [ '0.1.2' ],
+57 silly audit   nprogress: [ '0.2.0' ],
+57 silly audit   oauth4webapi: [ '3.8.3' ],
+57 silly audit   'object-assign': [ '4.1.1' ],
+57 silly audit   'object-hash': [ '3.0.0' ],
+57 silly audit   'object-inspect': [ '1.13.4' ],
+57 silly audit   'object-keys': [ '1.1.1' ],
+57 silly audit   'object.assign': [ '4.1.7' ],
+57 silly audit   'object.entries': [ '1.1.9' ],
+57 silly audit   'object.fromentries': [ '2.0.8' ],
+57 silly audit   'object.groupby': [ '1.0.3' ],
+57 silly audit   'object.values': [ '1.2.1' ],
+57 silly audit   once: [ '1.4.0' ],
+57 silly audit   optionator: [ '0.9.4' ],
+57 silly audit   'own-keys': [ '1.0.1' ],
+57 silly audit   'p-limit': [ '3.1.0' ],
+57 silly audit   'p-locate': [ '5.0.0' ],
+57 silly audit   'package-json-from-dist': [ '1.0.1' ],
+57 silly audit   'parent-module': [ '1.0.1' ],
+57 silly audit   'parse-entities': [ '4.0.2' ],
+57 silly audit   parse5: [ '7.3.0' ],
+57 silly audit   'path-exists': [ '4.0.0' ],
+57 silly audit   'path-is-absolute': [ '1.0.1' ],
+57 silly audit   'path-key': [ '3.1.1' ],
+57 silly audit   'path-parse': [ '1.0.7' ],
+57 silly audit   'path-scurry': [ '1.11.1' ],
+57 silly audit   picocolors: [ '1.1.1' ],
+57 silly audit   picomatch: [ '2.3.1', '4.0.3' ],
+57 silly audit   pify: [ '2.3.0' ],
+57 silly audit   pirates: [ '4.0.7' ],
+57 silly audit   'possible-typed-array-names': [ '1.1.0' ],
+57 silly audit   'postcss-import': [ '15.1.0' ],
+57 silly audit   'postcss-js': [ '4.1.0' ],
+57 silly audit   'postcss-load-config': [ '6.0.1' ],
+57 silly audit   'postcss-nested': [ '6.2.0' ],
+57 silly audit   'postcss-selector-parser': [ '6.1.2' ],
+57 silly audit   'postcss-value-parser': [ '4.2.0' ],
+57 silly audit   preact: [ '10.24.3' ],
+57 silly audit   'preact-render-to-string': [ '6.5.11' ],
+57 silly audit   'prelude-ls': [ '1.2.1' ],
+57 silly audit   prettier: [ '3.6.2' ],
+57 silly audit   'prettier-plugin-tailwindcss': [ '0.6.14' ],
+57 silly audit   prisma: [ '5.22.0' ],
+57 silly audit   prismjs: [ '1.30.0' ],
+57 silly audit   'prop-types': [ '15.8.1' ],
+57 silly audit   'property-information': [ '7.1.0' ],
+57 silly audit   punycode: [ '2.3.1' ],
+57 silly audit   'queue-microtask': [ '1.2.3' ],
+57 silly audit   react: [ '18.3.1' ],
+57 silly audit   'react-dom': [ '18.3.1' ],
+57 silly audit   'react-hook-form': [ '7.71.1' ],
+57 silly audit   'react-is': [ '16.13.1' ],
+57 silly audit   'react-markdown': [ '10.1.0' ],
+57 silly audit   'react-remove-scroll': [ '2.7.1' ],
+57 silly audit   'react-remove-scroll-bar': [ '2.3.8' ],
+57 silly audit   'react-style-singleton': [ '2.2.3' ],
+57 silly audit   'react-syntax-highlighter': [ '16.1.0' ],
+57 silly audit   'read-cache': [ '1.0.0' ],
+57 silly audit   readdirp: [ '3.6.0' ],
+57 silly audit   'reflect.getprototypeof': [ '1.0.10' ],
+57 silly audit   refractor: [ '5.0.0' ],
+57 silly audit   'regexp.prototype.flags': [ '1.5.4' ],
+57 silly audit   'rehype-highlight': [ '7.0.2' ],
+57 silly audit   'rehype-katex': [ '7.0.1' ],
+57 silly audit   'remark-gfm': [ '4.0.1' ],
+57 silly audit   'remark-math': [ '6.0.0' ],
+57 silly audit   'remark-parse': [ '11.0.0' ],
+57 silly audit   'remark-rehype': [ '11.1.2' ],
+57 silly audit   'remark-stringify': [ '11.0.0' ],
+57 silly audit   'resolve-from': [ '4.0.0' ],
+57 silly audit   'resolve-pkg-maps': [ '1.0.0' ],
+57 silly audit   reusify: [ '1.1.0' ],
+57 silly audit   rimraf: [ '3.0.2' ],
+57 silly audit   'run-parallel': [ '1.2.0' ],
+57 silly audit   'safe-array-concat': [ '1.1.3' ],
+57 silly audit   'safe-push-apply': [ '1.0.0' ],
+57 silly audit   'safe-regex-test': [ '1.1.0' ],
+57 silly audit   scheduler: [ '0.23.2' ],
+57 silly audit   'set-function-length': [ '1.2.2' ],
+57 silly audit   'set-function-name': [ '2.0.2' ],
+57 silly audit   'set-proto': [ '1.0.0' ],
+57 silly audit   sharp: [ '0.34.5' ],
+57 silly audit   'shebang-command': [ '2.0.0' ],
+57 silly audit   'shebang-regex': [ '3.0.0' ],
+57 silly audit   'side-channel': [ '1.1.0' ],
+57 silly audit   'side-channel-list': [ '1.0.0' ],
+57 silly audit   'side-channel-map': [ '1.0.1' ],
+57 silly audit   'side-channel-weakmap': [ '1.0.2' ],
+57 silly audit   'signal-exit': [ '4.1.0' ],
+57 silly audit   sonner: [ '2.0.7' ],
+57 silly audit   'source-map-js': [ '1.2.1' ],
+57 silly audit   'space-separated-tokens': [ '2.0.2' ],
+57 silly audit   'stable-hash': [ '0.0.5' ],
+57 silly audit   'stop-iteration-iterator': [ '1.1.0' ],
+57 silly audit   'string-width': [ '5.1.2', '4.2.3' ],
+57 silly audit   'string.prototype.includes': [ '2.0.1' ],
+57 silly audit   'string.prototype.matchall': [ '4.0.12' ],
+57 silly audit   'string.prototype.repeat': [ '1.0.0' ],
+57 silly audit   'string.prototype.trim': [ '1.2.10' ],
+57 silly audit   'string.prototype.trimend': [ '1.0.9' ],
+57 silly audit   'string.prototype.trimstart': [ '1.0.8' ],
+57 silly audit   'stringify-entities': [ '4.0.4' ],
+57 silly audit   'strip-bom': [ '3.0.0' ],
+57 silly audit   'strip-json-comments': [ '3.1.1' ],
+57 silly audit   strnum: [ '1.1.2' ],
+57 silly audit   'style-to-js': [ '1.1.19' ],
+57 silly audit   'style-to-object': [ '1.0.12' ],
+57 silly audit   'styled-jsx': [ '5.1.6' ],
+57 silly audit   sucrase: [ '3.35.0' ],
+57 silly audit   'supports-color': [ '7.2.0' ],
+57 silly audit   'supports-preserve-symlinks-flag': [ '1.0.0' ],
+57 silly audit   'tailwind-merge': [ '3.4.0' ],
+57 silly audit   tailwindcss: [ '3.4.18' ],
+57 silly audit   'tailwindcss-animate': [ '1.0.7' ],
+57 silly audit   'text-table': [ '0.2.0' ],
+57 silly audit   thenify: [ '3.3.1' ],
+57 silly audit   'thenify-all': [ '1.6.0' ],
+57 silly audit   tinyglobby: [ '0.2.15' ],
+57 silly audit   fdir: [ '6.5.0' ],
+57 silly audit   'to-regex-range': [ '5.0.1' ],
+57 silly audit   'trim-lines': [ '3.0.1' ],
+57 silly audit   trough: [ '2.2.0' ],
+57 silly audit   'ts-api-utils': [ '2.1.0' ],
+57 silly audit   'ts-interface-checker': [ '0.1.13' ],
+57 silly audit   'tsconfig-paths': [ '3.15.0' ],
+57 silly audit   tslib: [ '2.8.1' ],
+57 silly audit   'type-check': [ '0.4.0' ],
+57 silly audit   'type-fest': [ '0.20.2' ],
+57 silly audit   'typed-array-buffer': [ '1.0.3' ],
+57 silly audit   'typed-array-byte-length': [ '1.0.3' ],
+57 silly audit   'typed-array-byte-offset': [ '1.0.4' ],
+57 silly audit   'typed-array-length': [ '1.0.7' ],
+57 silly audit   typescript: [ '5.9.3' ],
+57 silly audit   'unbox-primitive': [ '1.1.0' ],
+57 silly audit   undici: [ '6.23.0' ],
+57 silly audit   'undici-types': [ '6.21.0' ],
+57 silly audit   unified: [ '11.0.5' ],
+57 silly audit   'unist-util-find-after': [ '5.0.0' ],
+57 silly audit   'unist-util-is': [ '6.0.1' ],
+57 silly audit   'unist-util-position': [ '5.0.0' ],
+57 silly audit   'unist-util-remove-position': [ '5.0.0' ],
+57 silly audit   'unist-util-stringify-position': [ '4.0.0' ],
+57 silly audit   'unist-util-visit': [ '5.0.0' ],
+57 silly audit   'unist-util-visit-parents': [ '6.0.2' ],
+57 silly audit   'unrs-resolver': [ '1.11.1' ],
+57 silly audit   'update-browserslist-db': [ '1.1.4' ],
+57 silly audit   'uri-js': [ '4.4.1' ],
+57 silly audit   'use-callback-ref': [ '1.3.3' ],
+57 silly audit   'use-sidecar': [ '1.1.3' ],
+57 silly audit   'use-sync-external-store': [ '1.6.0' ],
+57 silly audit   'util-deprecate': [ '1.0.2' ],
+57 silly audit   vfile: [ '6.0.3' ],
+57 silly audit   'vfile-location': [ '5.0.3' ],
+57 silly audit   'vfile-message': [ '4.0.3' ],
+57 silly audit   'web-namespaces': [ '2.0.1' ],
+57 silly audit   which: [ '2.0.2' ],
+57 silly audit   'which-boxed-primitive': [ '1.1.1' ],
+57 silly audit   'which-builtin-type': [ '1.2.1' ],
+57 silly audit   'which-collection': [ '1.0.2' ],
+57 silly audit   'which-typed-array': [ '1.1.19' ],
+57 silly audit   'word-wrap': [ '1.2.5' ],
+57 silly audit   'wrap-ansi': [ '8.1.0', '7.0.0' ],
+57 silly audit   wrappy: [ '1.0.2' ],
+57 silly audit   'yocto-queue': [ '0.1.0' ],
+57 silly audit   zod: [ '4.3.5' ],
+57 silly audit   zwitch: [ '2.0.4' ],
+57 silly audit   'image-size': [ '1.2.1' ],
+57 silly audit   queue: [ '6.0.2' ]
+57 silly audit }
+58 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\fsevents
+59 silly reify mark deleted [
+59 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\fsevents'
+59 silly reify ]
+60 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@unrs\resolver-binding-win32-ia32-msvc
+61 silly reify mark deleted [
+61 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@unrs\\resolver-binding-win32-ia32-msvc'
+61 silly reify ]
+62 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@unrs\resolver-binding-win32-arm64-msvc
+63 silly reify mark deleted [
+63 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@unrs\\resolver-binding-win32-arm64-msvc'
+63 silly reify ]
+64 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@unrs\resolver-binding-wasm32-wasi
+65 silly reify mark deleted [
+65 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@unrs\\resolver-binding-wasm32-wasi'
+65 silly reify ]
+66 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@napi-rs\wasm-runtime
+67 silly reify mark deleted [
+67 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@napi-rs\\wasm-runtime'
+67 silly reify ]
+68 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@emnapi\core
+69 silly reify mark deleted [
+69 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@emnapi\\core'
+69 silly reify ]
+70 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@tybys\wasm-util
+71 silly reify mark deleted [
+71 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@tybys\\wasm-util'
+71 silly reify ]
+72 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@emnapi\wasi-threads
+73 silly reify mark deleted [
+73 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@emnapi\\wasi-threads'
+73 silly reify ]
+74 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@unrs\resolver-binding-linux-x64-musl
+75 silly reify mark deleted [
+75 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@unrs\\resolver-binding-linux-x64-musl'
+75 silly reify ]
+76 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@unrs\resolver-binding-linux-x64-gnu
+77 silly reify mark deleted [
+77 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@unrs\\resolver-binding-linux-x64-gnu'
+77 silly reify ]
+78 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@unrs\resolver-binding-linux-s390x-gnu
+79 silly reify mark deleted [
+79 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@unrs\\resolver-binding-linux-s390x-gnu'
+79 silly reify ]
+80 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@unrs\resolver-binding-linux-riscv64-musl
+81 silly reify mark deleted [
+81 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@unrs\\resolver-binding-linux-riscv64-musl'
+81 silly reify ]
+82 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@unrs\resolver-binding-linux-riscv64-gnu
+83 silly reify mark deleted [
+83 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@unrs\\resolver-binding-linux-riscv64-gnu'
+83 silly reify ]
+84 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@unrs\resolver-binding-linux-ppc64-gnu
+85 silly reify mark deleted [
+85 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@unrs\\resolver-binding-linux-ppc64-gnu'
+85 silly reify ]
+86 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@unrs\resolver-binding-linux-arm64-musl
+87 silly reify mark deleted [
+87 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@unrs\\resolver-binding-linux-arm64-musl'
+87 silly reify ]
+88 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@unrs\resolver-binding-linux-arm64-gnu
+89 silly reify mark deleted [
+89 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@unrs\\resolver-binding-linux-arm64-gnu'
+89 silly reify ]
+90 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@unrs\resolver-binding-linux-arm-musleabihf
+91 silly reify mark deleted [
+91 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@unrs\\resolver-binding-linux-arm-musleabihf'
+91 silly reify ]
+92 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@unrs\resolver-binding-linux-arm-gnueabihf
+93 silly reify mark deleted [
+93 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@unrs\\resolver-binding-linux-arm-gnueabihf'
+93 silly reify ]
+94 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@unrs\resolver-binding-freebsd-x64
+95 silly reify mark deleted [
+95 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@unrs\\resolver-binding-freebsd-x64'
+95 silly reify ]
+96 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@unrs\resolver-binding-darwin-x64
+97 silly reify mark deleted [
+97 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@unrs\\resolver-binding-darwin-x64'
+97 silly reify ]
+98 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@unrs\resolver-binding-darwin-arm64
+99 silly reify mark deleted [
+99 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@unrs\\resolver-binding-darwin-arm64'
+99 silly reify ]
+100 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@unrs\resolver-binding-android-arm64
+101 silly reify mark deleted [
+101 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@unrs\\resolver-binding-android-arm64'
+101 silly reify ]
+102 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@unrs\resolver-binding-android-arm-eabi
+103 silly reify mark deleted [
+103 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@unrs\\resolver-binding-android-arm-eabi'
+103 silly reify ]
+104 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@next\swc-win32-arm64-msvc
+105 silly reify mark deleted [
+105 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@next\\swc-win32-arm64-msvc'
+105 silly reify ]
+106 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@next\swc-linux-x64-musl
+107 silly reify mark deleted [
+107 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@next\\swc-linux-x64-musl'
+107 silly reify ]
+108 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@next\swc-linux-x64-gnu
+109 silly reify mark deleted [
+109 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@next\\swc-linux-x64-gnu'
+109 silly reify ]
+110 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@next\swc-linux-arm64-musl
+111 silly reify mark deleted [
+111 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@next\\swc-linux-arm64-musl'
+111 silly reify ]
+112 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@next\swc-linux-arm64-gnu
+113 silly reify mark deleted [
+113 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@next\\swc-linux-arm64-gnu'
+113 silly reify ]
+114 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@next\swc-darwin-x64
+115 silly reify mark deleted [
+115 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@next\\swc-darwin-x64'
+115 silly reify ]
+116 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@next\swc-darwin-arm64
+117 silly reify mark deleted [
+117 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@next\\swc-darwin-arm64'
+117 silly reify ]
+118 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@img\sharp-win32-ia32
+119 silly reify mark deleted [
+119 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@img\\sharp-win32-ia32'
+119 silly reify ]
+120 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@img\sharp-win32-arm64
+121 silly reify mark deleted [
+121 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@img\\sharp-win32-arm64'
+121 silly reify ]
+122 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@img\sharp-wasm32
+123 silly reify mark deleted [
+123 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@img\\sharp-wasm32'
+123 silly reify ]
+124 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@img\sharp-linuxmusl-x64
+125 silly reify mark deleted [
+125 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@img\\sharp-linuxmusl-x64'
+125 silly reify ]
+126 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@img\sharp-linuxmusl-arm64
+127 silly reify mark deleted [
+127 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@img\\sharp-linuxmusl-arm64'
+127 silly reify ]
+128 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@img\sharp-linux-x64
+129 silly reify mark deleted [
+129 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@img\\sharp-linux-x64'
+129 silly reify ]
+130 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@img\sharp-linux-s390x
+131 silly reify mark deleted [
+131 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@img\\sharp-linux-s390x'
+131 silly reify ]
+132 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@img\sharp-linux-riscv64
+133 silly reify mark deleted [
+133 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@img\\sharp-linux-riscv64'
+133 silly reify ]
+134 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@img\sharp-linux-ppc64
+135 silly reify mark deleted [
+135 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@img\\sharp-linux-ppc64'
+135 silly reify ]
+136 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@img\sharp-linux-arm64
+137 silly reify mark deleted [
+137 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@img\\sharp-linux-arm64'
+137 silly reify ]
+138 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@img\sharp-linux-arm
+139 silly reify mark deleted [
+139 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@img\\sharp-linux-arm'
+139 silly reify ]
+140 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@img\sharp-libvips-linuxmusl-x64
+141 silly reify mark deleted [
+141 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@img\\sharp-libvips-linuxmusl-x64'
+141 silly reify ]
+142 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@img\sharp-libvips-linuxmusl-arm64
+143 silly reify mark deleted [
+143 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@img\\sharp-libvips-linuxmusl-arm64'
+143 silly reify ]
+144 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@img\sharp-libvips-linux-x64
+145 silly reify mark deleted [
+145 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@img\\sharp-libvips-linux-x64'
+145 silly reify ]
+146 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@img\sharp-libvips-linux-s390x
+147 silly reify mark deleted [
+147 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@img\\sharp-libvips-linux-s390x'
+147 silly reify ]
+148 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@img\sharp-libvips-linux-riscv64
+149 silly reify mark deleted [
+149 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@img\\sharp-libvips-linux-riscv64'
+149 silly reify ]
+150 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@img\sharp-libvips-linux-ppc64
+151 silly reify mark deleted [
+151 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@img\\sharp-libvips-linux-ppc64'
+151 silly reify ]
+152 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@img\sharp-libvips-linux-arm64
+153 silly reify mark deleted [
+153 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@img\\sharp-libvips-linux-arm64'
+153 silly reify ]
+154 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@img\sharp-libvips-linux-arm
+155 silly reify mark deleted [
+155 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@img\\sharp-libvips-linux-arm'
+155 silly reify ]
+156 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@img\sharp-libvips-darwin-x64
+157 silly reify mark deleted [
+157 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@img\\sharp-libvips-darwin-x64'
+157 silly reify ]
+158 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@img\sharp-libvips-darwin-arm64
+159 silly reify mark deleted [
+159 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@img\\sharp-libvips-darwin-arm64'
+159 silly reify ]
+160 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@img\sharp-darwin-x64
+161 silly reify mark deleted [
+161 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@img\\sharp-darwin-x64'
+161 silly reify ]
+162 verbose reify failed optional dependency D:\backup\MetaStone\SeaAquarium\ai-playgroud\ui\node_modules\@img\sharp-darwin-arm64
+163 silly reify mark deleted [
+163 silly reify   'D:\\backup\\MetaStone\\SeaAquarium\\ai-playgroud\\ui\\node_modules\\@img\\sharp-darwin-arm64'
+163 silly reify ]
+164 timing reifyNode:node_modules/fsevents Completed in 10ms
+165 timing reifyNode:node_modules/@unrs/resolver-binding-win32-ia32-msvc Completed in 10ms
+166 timing reifyNode:node_modules/@unrs/resolver-binding-win32-arm64-msvc Completed in 10ms
+167 timing reifyNode:node_modules/@unrs/resolver-binding-wasm32-wasi Completed in 10ms
+168 timing reifyNode:node_modules/@unrs/resolver-binding-linux-x64-musl Completed in 10ms
+169 timing reifyNode:node_modules/@unrs/resolver-binding-linux-x64-gnu Completed in 10ms
+170 timing reifyNode:node_modules/@unrs/resolver-binding-linux-s390x-gnu Completed in 10ms
+171 timing reifyNode:node_modules/@unrs/resolver-binding-linux-riscv64-musl Completed in 9ms
+172 timing reifyNode:node_modules/@unrs/resolver-binding-linux-riscv64-gnu Completed in 9ms
+173 timing reifyNode:node_modules/@unrs/resolver-binding-linux-ppc64-gnu Completed in 9ms
+174 timing reifyNode:node_modules/@unrs/resolver-binding-linux-arm64-musl Completed in 9ms
+175 timing reifyNode:node_modules/@unrs/resolver-binding-linux-arm64-gnu Completed in 9ms
+176 timing reifyNode:node_modules/@unrs/resolver-binding-linux-arm-musleabihf Completed in 9ms
+177 timing reifyNode:node_modules/@unrs/resolver-binding-linux-arm-gnueabihf Completed in 9ms
+178 timing reifyNode:node_modules/@unrs/resolver-binding-freebsd-x64 Completed in 9ms
+179 timing reifyNode:node_modules/@unrs/resolver-binding-darwin-x64 Completed in 9ms
+180 timing reifyNode:node_modules/@unrs/resolver-binding-darwin-arm64 Completed in 9ms
+181 timing reifyNode:node_modules/@unrs/resolver-binding-android-arm64 Completed in 9ms
+182 timing reifyNode:node_modules/@unrs/resolver-binding-android-arm-eabi Completed in 9ms
+183 timing reifyNode:node_modules/@next/swc-win32-arm64-msvc Completed in 9ms
+184 timing reifyNode:node_modules/@next/swc-linux-x64-musl Completed in 9ms
+185 timing reifyNode:node_modules/@next/swc-linux-x64-gnu Completed in 9ms
+186 timing reifyNode:node_modules/@next/swc-linux-arm64-musl Completed in 9ms
+187 timing reifyNode:node_modules/@next/swc-linux-arm64-gnu Completed in 9ms
+188 timing reifyNode:node_modules/@next/swc-darwin-x64 Completed in 9ms
+189 timing reifyNode:node_modules/@next/swc-darwin-arm64 Completed in 9ms
+190 timing reifyNode:node_modules/@img/sharp-win32-ia32 Completed in 9ms
+191 timing reifyNode:node_modules/@img/sharp-win32-arm64 Completed in 9ms
+192 timing reifyNode:node_modules/@img/sharp-wasm32 Completed in 9ms
+193 timing reifyNode:node_modules/@img/sharp-linuxmusl-x64 Completed in 9ms
+194 timing reifyNode:node_modules/@img/sharp-linuxmusl-arm64 Completed in 9ms
+195 timing reifyNode:node_modules/@img/sharp-linux-x64 Completed in 9ms
+196 timing reifyNode:node_modules/@img/sharp-linux-s390x Completed in 9ms
+197 timing reifyNode:node_modules/@img/sharp-linux-riscv64 Completed in 9ms
+198 timing reifyNode:node_modules/@img/sharp-linux-ppc64 Completed in 9ms
+199 timing reifyNode:node_modules/@img/sharp-linux-arm64 Completed in 9ms
+200 timing reifyNode:node_modules/@img/sharp-linux-arm Completed in 9ms
+201 timing reifyNode:node_modules/@img/sharp-libvips-linuxmusl-x64 Completed in 9ms
+202 timing reifyNode:node_modules/@img/sharp-libvips-linuxmusl-arm64 Completed in 10ms
+203 timing reifyNode:node_modules/@img/sharp-libvips-linux-x64 Completed in 10ms
+204 timing reifyNode:node_modules/@img/sharp-libvips-linux-s390x Completed in 10ms
+205 timing reifyNode:node_modules/@img/sharp-libvips-linux-riscv64 Completed in 10ms
+206 timing reifyNode:node_modules/@img/sharp-libvips-linux-ppc64 Completed in 10ms
+207 timing reifyNode:node_modules/@img/sharp-libvips-linux-arm64 Completed in 10ms
+208 timing reifyNode:node_modules/@img/sharp-libvips-linux-arm Completed in 10ms
+209 timing reifyNode:node_modules/@img/sharp-libvips-darwin-x64 Completed in 10ms
+210 timing reifyNode:node_modules/@img/sharp-libvips-darwin-arm64 Completed in 10ms
+211 timing reifyNode:node_modules/@img/sharp-darwin-x64 Completed in 10ms
+212 timing reifyNode:node_modules/@img/sharp-darwin-arm64 Completed in 10ms
+213 silly tarball no local data for image-size@https://registry.npmjs.org/image-size/-/image-size-1.2.1.tgz. Extracting by manifest.
+214 silly tarball no local data for queue@https://registry.npmjs.org/queue/-/queue-6.0.2.tgz. Extracting by manifest.
+215 timing reifyNode:node_modules/@emnapi/wasi-threads Completed in 67ms
+216 timing reifyNode:node_modules/@napi-rs/wasm-runtime Completed in 80ms
+217 timing reifyNode:node_modules/@emnapi/core Completed in 87ms
+218 timing reifyNode:node_modules/@tybys/wasm-util Completed in 93ms
+219 http fetch POST 200 https://registry.npmjs.org/-/npm/v1/security/advisories/bulk 248ms
+220 timing auditReport:getReport Completed in 254ms
+221 silly audit report {
+221 silly audit report   '@smithy/config-resolver': [
+221 silly audit report     {
+221 silly audit report       id: 1111987,
+221 silly audit report       url: 'https://github.com/advisories/GHSA-6475-r3vj-m8vf',
+221 silly audit report       title: 'AWS SDK for JavaScript v3 adopted defense in depth enhancement for region parameter value',
+221 silly audit report       severity: 'low',
+221 silly audit report       vulnerable_versions: '<4.4.0',
+221 silly audit report       cwe: [Array],
+221 silly audit report       cvss: [Object]
+221 silly audit report     }
+221 silly audit report   ],
+221 silly audit report   next: [
+221 silly audit report     {
+221 silly audit report       id: 1111376,
+221 silly audit report       url: 'https://github.com/advisories/GHSA-w37m-7fhw-fmv9',
+221 silly audit report       title: 'Next Server Actions Source Code Exposure ',
+221 silly audit report       severity: 'moderate',
+221 silly audit report       vulnerable_versions: '>=15.5.1-canary.0 <15.5.8',
+221 silly audit report       cwe: [Array],
+221 silly audit report       cvss: [Object]
+221 silly audit report     },
+221 silly audit report     {
+221 silly audit report       id: 1111385,
+221 silly audit report       url: 'https://github.com/advisories/GHSA-mwv6-3258-q52c',
+221 silly audit report       title: 'Next Vulnerable to Denial of Service with Server Components',
+221 silly audit report       severity: 'high',
+221 silly audit report       vulnerable_versions: '>=15.5.1-canary.0 <15.5.8',
+221 silly audit report       cwe: [Array],
+221 silly audit report       cvss: [Object]
+221 silly audit report     },
+221 silly audit report     {
+221 silly audit report       id: 1112593,
+221 silly audit report       url: 'https://github.com/advisories/GHSA-9g9p-9gw9-jx7f',
+221 silly audit report       title: 'Next.js self-hosted applications vulnerable to DoS via Image Optimizer remotePatterns configuration',
+221 silly audit report       severity: 'moderate',
+221 silly audit report       vulnerable_versions: '>=10.0.0 <15.5.10',
+221 silly audit report       cwe: [Array],
+221 silly audit report       cvss: [Object]
+221 silly audit report     },
+221 silly audit report     {
+221 silly audit report       id: 1112648,
+221 silly audit report       url: 'https://github.com/advisories/GHSA-h25m-26qc-wcjf',
+221 silly audit report       title: 'Next.js HTTP request deserialization can lead to DoS when using insecure React Server Components',
+221 silly audit report       severity: 'high',
+221 silly audit report       vulnerable_versions: '>=15.5.1-canary.0 <15.5.10',
+221 silly audit report       cwe: [Array],
+221 silly audit report       cvss: [Object]
+221 silly audit report     }
+221 silly audit report   ]
+221 silly audit report }
+222 timing metavuln:cache:get:security-advisory:@smithy/config-resolver:LdnE0MaxLqXrQ/D5DISSFGuMQgHQGB5loNVST8fJgZ/83fZ0NdELWMmIrEBs+p62czPonrEWbE8dPXUtUbTJ1A== Completed in 2ms
+223 timing metavuln:cache:get:security-advisory:next:d+zz2RWuPM+QHC/qkfLX3HOj004fEMNrrjVWG1NRd0759u44mK7K0KE37hqMkJTKEcCjiDhSCV9cCtdaZrmtyQ== Completed in 1ms
+224 timing metavuln:cache:get:security-advisory:next:E4ro60VpK4Dggq1awnEVN3YwwlH+glAUjCG95vQb+CC1HpNQa//Ux4i/uDBirkgmXNt71arsajnuon/AfSLsjQ== Completed in 1ms
+225 timing metavuln:cache:get:security-advisory:next:ItJZ7qy1iUzxbodxayiejQRfV5cCQvX0fnpMwXLDBxbVruEW2O3qtQbmcGQKdCKBR49CjNmJDt46lWVTov1sQA== Completed in 1ms
+226 timing metavuln:cache:get:security-advisory:next:32AdlnFZKd4jqonU4wIJ10UWMmcElM6fw1AJxu7k1dfyFA0+fchLeYVqc2ejRBzlqiAGz9WXq05yXPQTYVDV4Q== Completed in 1ms
+227 http fetch GET 200 https://registry.npmjs.org/queue/-/queue-6.0.2.tgz 278ms (cache miss)
+228 timing reifyNode:node_modules/queue Completed in 294ms
+229 http fetch GET 200 https://registry.npmjs.org/image-size/-/image-size-1.2.1.tgz 314ms (cache miss)
+230 timing reifyNode:node_modules/image-size Completed in 329ms
+231 timing reify:unpack Completed in 330ms
+232 timing reify:unretire Completed in 0ms
+233 timing build:queue Completed in 1ms
+234 timing build:link:node_modules/image-size Completed in 32ms
+235 timing build:link Completed in 33ms
+236 timing build:deps Completed in 34ms
+237 timing build Completed in 34ms
+238 timing reify:build Completed in 34ms
+239 timing reify:trash Completed in 16ms
+240 timing reify:save Completed in 235ms
+241 http fetch GET 200 https://registry.npmjs.org/@smithy%2fconfig-resolver 522ms (cache miss)
+242 timing metavuln:packument:@smithy/config-resolver Completed in 522ms
+243 timing metavuln:load:security-advisory:@smithy/config-resolver:1111987 Completed in 2ms
+244 timing metavuln:cache:put:security-advisory:@smithy/config-resolver:LdnE0MaxLqXrQ/D5DISSFGuMQgHQGB5loNVST8fJgZ/83fZ0NdELWMmIrEBs+p62czPonrEWbE8dPXUtUbTJ1A== Completed in 6ms
+245 timing metavuln:calculate:security-advisory:@smithy/config-resolver:1111987 Completed in 531ms
+246 http fetch GET 200 https://registry.npmjs.org/next 843ms (cache miss)
+247 timing metavuln:packument:next Completed in 999ms
+248 timing metavuln:load:security-advisory:next:1111376 Completed in 45ms
+249 timing metavuln:load:security-advisory:next:1111385 Completed in 39ms
+250 timing metavuln:load:security-advisory:next:1112593 Completed in 81ms
+251 timing metavuln:load:security-advisory:next:1112648 Completed in 38ms
+252 timing metavuln:cache:put:security-advisory:next:d+zz2RWuPM+QHC/qkfLX3HOj004fEMNrrjVWG1NRd0759u44mK7K0KE37hqMkJTKEcCjiDhSCV9cCtdaZrmtyQ== Completed in 167ms
+253 timing metavuln:calculate:security-advisory:next:1111376 Completed in 1212ms
+254 timing metavuln:cache:put:security-advisory:next:E4ro60VpK4Dggq1awnEVN3YwwlH+glAUjCG95vQb+CC1HpNQa//Ux4i/uDBirkgmXNt71arsajnuon/AfSLsjQ== Completed in 128ms
+255 timing metavuln:calculate:security-advisory:next:1111385 Completed in 1212ms
+256 timing metavuln:cache:put:security-advisory:next:ItJZ7qy1iUzxbodxayiejQRfV5cCQvX0fnpMwXLDBxbVruEW2O3qtQbmcGQKdCKBR49CjNmJDt46lWVTov1sQA== Completed in 45ms
+257 timing metavuln:calculate:security-advisory:next:1112593 Completed in 1212ms
+258 timing metavuln:cache:put:security-advisory:next:32AdlnFZKd4jqonU4wIJ10UWMmcElM6fw1AJxu7k1dfyFA0+fchLeYVqc2ejRBzlqiAGz9WXq05yXPQTYVDV4Q== Completed in 6ms
+259 timing metavuln:calculate:security-advisory:next:1112648 Completed in 1212ms
+260 timing metavuln:cache:get:security-advisory:@aws-sdk/client-s3:6/J9N+kruOx6liHG80yI4Uo2VnU96PDZKtZShag6OCRK0yz+mp1beeRGu6Y3/k7dEyaENt8c1BIknMJxRipBbQ== Completed in 4ms
+261 timing metavuln:cache:get:security-advisory:@aws-sdk/client-sso:V0CVlRtb+ni/+HullGLOOlFcxxbnSbGTVtVEhtHd12iAFYk5/Z64gmLVqafh85v7ELGTgG0A07F1CjWJVCHEdA== Completed in 3ms
+262 timing metavuln:cache:get:security-advisory:@aws-sdk/client-sso-oidc:p7uAsQOOSgGaTFkueuU98a6HtnsDGMxS4GWGOzj3BNc0sFlSD4b2hX2S9PU7+R6fVDIlHDWwxUGS+1pFX5oxQg== Completed in 2ms
+263 timing metavuln:cache:get:security-advisory:@aws-sdk/client-sts:BD3GgEbM/DqcSdXg9LzLRJaq6OfCEq9zgOvS4Vwmlk+zCJgplLSox/awc8pNCnsWzM/LabvI3B9mVxl4yM9lQw== Completed in 2ms
+264 timing metavuln:cache:get:security-advisory:@smithy/util-defaults-mode-node:R4D23z5DfuGnx9gw9owlO+00uvQFd0bicInfBW7KVEzbcFc/eNy9+Aes4uqhXfHpSn2k+cK290hXYLXOC+XsQQ== Completed in 2ms
+265 http fetch GET 200 https://registry.npmjs.org/@aws-sdk%2fclient-sso 215ms (cache miss)
+266 timing metavuln:packument:@aws-sdk/client-sso Completed in 222ms
+267 timing metavuln:load:security-advisory:@aws-sdk/client-sso:LdnE0MaxLqXrQ/D5DISSFGuMQgHQGB5loNVST8fJgZ/83fZ0NdELWMmIrEBs+p62czPonrEWbE8dPXUtUbTJ1A== Completed in 17ms
+268 timing metavuln:cache:put:security-advisory:@aws-sdk/client-sso:V0CVlRtb+ni/+HullGLOOlFcxxbnSbGTVtVEhtHd12iAFYk5/Z64gmLVqafh85v7ELGTgG0A07F1CjWJVCHEdA== Completed in 7ms
+269 timing metavuln:calculate:security-advisory:@aws-sdk/client-sso:LdnE0MaxLqXrQ/D5DISSFGuMQgHQGB5loNVST8fJgZ/83fZ0NdELWMmIrEBs+p62czPonrEWbE8dPXUtUbTJ1A== Completed in 246ms
+270 http fetch GET 200 https://registry.npmjs.org/@aws-sdk%2fclient-sso-oidc 248ms (cache miss)
+271 timing metavuln:packument:@aws-sdk/client-sso-oidc Completed in 253ms
+272 timing metavuln:load:security-advisory:@aws-sdk/client-sso-oidc:LdnE0MaxLqXrQ/D5DISSFGuMQgHQGB5loNVST8fJgZ/83fZ0NdELWMmIrEBs+p62czPonrEWbE8dPXUtUbTJ1A== Completed in 6ms
+273 timing metavuln:cache:put:security-advisory:@aws-sdk/client-sso-oidc:p7uAsQOOSgGaTFkueuU98a6HtnsDGMxS4GWGOzj3BNc0sFlSD4b2hX2S9PU7+R6fVDIlHDWwxUGS+1pFX5oxQg== Completed in 9ms
+274 timing metavuln:calculate:security-advisory:@aws-sdk/client-sso-oidc:LdnE0MaxLqXrQ/D5DISSFGuMQgHQGB5loNVST8fJgZ/83fZ0NdELWMmIrEBs+p62czPonrEWbE8dPXUtUbTJ1A== Completed in 268ms
+275 http fetch GET 200 https://registry.npmjs.org/@smithy%2futil-defaults-mode-node 284ms (cache miss)
+276 timing metavuln:packument:@smithy/util-defaults-mode-node Completed in 285ms
+277 timing metavuln:load:security-advisory:@smithy/util-defaults-mode-node:LdnE0MaxLqXrQ/D5DISSFGuMQgHQGB5loNVST8fJgZ/83fZ0NdELWMmIrEBs+p62czPonrEWbE8dPXUtUbTJ1A== Completed in 3ms
+278 timing metavuln:cache:put:security-advisory:@smithy/util-defaults-mode-node:R4D23z5DfuGnx9gw9owlO+00uvQFd0bicInfBW7KVEzbcFc/eNy9+Aes4uqhXfHpSn2k+cK290hXYLXOC+XsQQ== Completed in 8ms
+279 timing metavuln:calculate:security-advisory:@smithy/util-defaults-mode-node:LdnE0MaxLqXrQ/D5DISSFGuMQgHQGB5loNVST8fJgZ/83fZ0NdELWMmIrEBs+p62czPonrEWbE8dPXUtUbTJ1A== Completed in 297ms
+280 http fetch GET 200 https://registry.npmjs.org/@aws-sdk%2fclient-sts 297ms (cache miss)
+281 timing metavuln:packument:@aws-sdk/client-sts Completed in 302ms
+282 timing metavuln:load:security-advisory:@aws-sdk/client-sts:LdnE0MaxLqXrQ/D5DISSFGuMQgHQGB5loNVST8fJgZ/83fZ0NdELWMmIrEBs+p62czPonrEWbE8dPXUtUbTJ1A== Completed in 11ms
+283 timing metavuln:cache:put:security-advisory:@aws-sdk/client-sts:BD3GgEbM/DqcSdXg9LzLRJaq6OfCEq9zgOvS4Vwmlk+zCJgplLSox/awc8pNCnsWzM/LabvI3B9mVxl4yM9lQw== Completed in 6ms
+284 timing metavuln:calculate:security-advisory:@aws-sdk/client-sts:LdnE0MaxLqXrQ/D5DISSFGuMQgHQGB5loNVST8fJgZ/83fZ0NdELWMmIrEBs+p62czPonrEWbE8dPXUtUbTJ1A== Completed in 320ms
+285 http fetch GET 200 https://registry.npmjs.org/@aws-sdk%2fclient-s3 1077ms (cache miss)
+286 timing metavuln:packument:@aws-sdk/client-s3 Completed in 1087ms
+287 timing metavuln:load:security-advisory:@aws-sdk/client-s3:LdnE0MaxLqXrQ/D5DISSFGuMQgHQGB5loNVST8fJgZ/83fZ0NdELWMmIrEBs+p62czPonrEWbE8dPXUtUbTJ1A== Completed in 15ms
+288 timing metavuln:cache:put:security-advisory:@aws-sdk/client-s3:6/J9N+kruOx6liHG80yI4Uo2VnU96PDZKtZShag6OCRK0yz+mp1beeRGu6Y3/k7dEyaENt8c1BIknMJxRipBbQ== Completed in 4ms
+289 timing metavuln:calculate:security-advisory:@aws-sdk/client-s3:LdnE0MaxLqXrQ/D5DISSFGuMQgHQGB5loNVST8fJgZ/83fZ0NdELWMmIrEBs+p62czPonrEWbE8dPXUtUbTJ1A== Completed in 1107ms
+290 timing metavuln:cache:get:security-advisory:next-auth:n1IB8qaK5CgNXjrxnGKaw5ST4RHgiC2AFueEiqBdlN4mYWb8Ax6Mq6e9pdahDV+c6UYc1fSwX15cMrJSmyPS9Q== Completed in 1ms
+291 http fetch GET 200 https://registry.npmjs.org/next-auth 150ms (cache miss)
+292 timing metavuln:packument:next-auth Completed in 156ms
+293 timing metavuln:load:security-advisory:next-auth:d+zz2RWuPM+QHC/qkfLX3HOj004fEMNrrjVWG1NRd0759u44mK7K0KE37hqMkJTKEcCjiDhSCV9cCtdaZrmtyQ== Completed in 131ms
+294 timing metavuln:cache:put:security-advisory:next-auth:n1IB8qaK5CgNXjrxnGKaw5ST4RHgiC2AFueEiqBdlN4mYWb8Ax6Mq6e9pdahDV+c6UYc1fSwX15cMrJSmyPS9Q== Completed in 5ms
+295 timing metavuln:calculate:security-advisory:next-auth:d+zz2RWuPM+QHC/qkfLX3HOj004fEMNrrjVWG1NRd0759u44mK7K0KE37hqMkJTKEcCjiDhSCV9cCtdaZrmtyQ== Completed in 292ms
+296 timing metavuln:cache:get:security-advisory:@aws-sdk/credential-provider-sso:g+ggeQvC9Ah7RJKDJeYz4YeCBbYuDTbrTuVNn+dzbNlu25J1nt8Stxscil1sHKdgvAphhA5V6LLy46BTDyBOtg== Completed in 1ms
+297 http fetch GET 200 https://registry.npmjs.org/@aws-sdk%2fcredential-provider-sso 123ms (cache miss)
+298 timing metavuln:packument:@aws-sdk/credential-provider-sso Completed in 125ms
+299 timing metavuln:load:security-advisory:@aws-sdk/credential-provider-sso:V0CVlRtb+ni/+HullGLOOlFcxxbnSbGTVtVEhtHd12iAFYk5/Z64gmLVqafh85v7ELGTgG0A07F1CjWJVCHEdA== Completed in 241ms
+300 timing metavuln:cache:put:security-advisory:@aws-sdk/credential-provider-sso:g+ggeQvC9Ah7RJKDJeYz4YeCBbYuDTbrTuVNn+dzbNlu25J1nt8Stxscil1sHKdgvAphhA5V6LLy46BTDyBOtg== Completed in 4ms
+301 timing metavuln:calculate:security-advisory:@aws-sdk/credential-provider-sso:V0CVlRtb+ni/+HullGLOOlFcxxbnSbGTVtVEhtHd12iAFYk5/Z64gmLVqafh85v7ELGTgG0A07F1CjWJVCHEdA== Completed in 370ms
+302 timing metavuln:cache:get:security-advisory:@aws-sdk/client-s3:xgVMrxtlnrId0Uqqc1mJZ234RznU8aXK7TANHPA6gRFkO/ahI12f4DGeoHc2I4K2+HadT6hZ5rVhw0R18AVFcw== Completed in 1ms
+303 timing metavuln:load:security-advisory:@aws-sdk/client-s3:p7uAsQOOSgGaTFkueuU98a6HtnsDGMxS4GWGOzj3BNc0sFlSD4b2hX2S9PU7+R6fVDIlHDWwxUGS+1pFX5oxQg== Completed in 58ms
+304 timing metavuln:cache:get:security-advisory:@aws-sdk/client-sts:zvzV82L+CnSb08frKl1bJqr9UBn9Lhrtd1n6oC3ck90JvnZsiMxL5Kw0DngVQdVtTi0DNc6QCFk9VCW1cmwwMg== Completed in 60ms
+305 timing metavuln:load:security-advisory:@aws-sdk/client-sts:p7uAsQOOSgGaTFkueuU98a6HtnsDGMxS4GWGOzj3BNc0sFlSD4b2hX2S9PU7+R6fVDIlHDWwxUGS+1pFX5oxQg== Completed in 7ms
+306 timing metavuln:cache:get:security-advisory:@aws-sdk/token-providers:r3F44ZY5cmLqh+sqpnooE48yz/oStAzjJjASjrEkIDLfFY8eZfZjHu3Xrg6eyR4ObSZo4EnQNwgEZE/zloymSA== Completed in 67ms
+307 timing metavuln:cache:put:security-advisory:@aws-sdk/client-s3:xgVMrxtlnrId0Uqqc1mJZ234RznU8aXK7TANHPA6gRFkO/ahI12f4DGeoHc2I4K2+HadT6hZ5rVhw0R18AVFcw== Completed in 12ms
+308 timing metavuln:calculate:security-advisory:@aws-sdk/client-s3:p7uAsQOOSgGaTFkueuU98a6HtnsDGMxS4GWGOzj3BNc0sFlSD4b2hX2S9PU7+R6fVDIlHDWwxUGS+1pFX5oxQg== Completed in 71ms
+309 timing metavuln:cache:put:security-advisory:@aws-sdk/client-sts:zvzV82L+CnSb08frKl1bJqr9UBn9Lhrtd1n6oC3ck90JvnZsiMxL5Kw0DngVQdVtTi0DNc6QCFk9VCW1cmwwMg== Completed in 4ms
+310 timing metavuln:calculate:security-advisory:@aws-sdk/client-sts:p7uAsQOOSgGaTFkueuU98a6HtnsDGMxS4GWGOzj3BNc0sFlSD4b2hX2S9PU7+R6fVDIlHDWwxUGS+1pFX5oxQg== Completed in 71ms
+311 http fetch GET 200 https://registry.npmjs.org/@aws-sdk%2ftoken-providers 371ms (cache miss)
+312 timing metavuln:packument:@aws-sdk/token-providers Completed in 373ms
+313 timing metavuln:load:security-advisory:@aws-sdk/token-providers:p7uAsQOOSgGaTFkueuU98a6HtnsDGMxS4GWGOzj3BNc0sFlSD4b2hX2S9PU7+R6fVDIlHDWwxUGS+1pFX5oxQg== Completed in 102ms
+314 timing metavuln:cache:put:security-advisory:@aws-sdk/token-providers:r3F44ZY5cmLqh+sqpnooE48yz/oStAzjJjASjrEkIDLfFY8eZfZjHu3Xrg6eyR4ObSZo4EnQNwgEZE/zloymSA== Completed in 7ms
+315 timing metavuln:calculate:security-advisory:@aws-sdk/token-providers:p7uAsQOOSgGaTFkueuU98a6HtnsDGMxS4GWGOzj3BNc0sFlSD4b2hX2S9PU7+R6fVDIlHDWwxUGS+1pFX5oxQg== Completed in 483ms
+316 timing metavuln:cache:get:security-advisory:@aws-sdk/client-s3:fFdE1/+EDFy8DLTjF4NGWTjVlMJ2w/pHch9M8qdM2fmaz6wO3ZzMqq0GV066WxrxOZUieHAndRMWCo9y7PqHiQ== Completed in 0ms
+317 timing metavuln:load:security-advisory:@aws-sdk/client-s3:R4D23z5DfuGnx9gw9owlO+00uvQFd0bicInfBW7KVEzbcFc/eNy9+Aes4uqhXfHpSn2k+cK290hXYLXOC+XsQQ== Completed in 46ms
+318 timing metavuln:cache:get:security-advisory:@aws-sdk/client-sso:D/pvWXML1BZOqepIks7YOieBWy9zuKXz4T00uP9sUe9YYC4iXG/Tyq/06kF33YB5DDpA0xbtIlO3db69mdXC+w== Completed in 46ms
+319 timing metavuln:load:security-advisory:@aws-sdk/client-sso:R4D23z5DfuGnx9gw9owlO+00uvQFd0bicInfBW7KVEzbcFc/eNy9+Aes4uqhXfHpSn2k+cK290hXYLXOC+XsQQ== Completed in 7ms
+320 timing metavuln:cache:get:security-advisory:@aws-sdk/client-sso-oidc:TjPBcRZweeYzLTPHvJNSgujkFQlOLUAsrVww8UbfJoLpk1XyatMArPmZSdurtdENyuzewn4TiIYqghPhBbw4tQ== Completed in 54ms
+321 timing metavuln:load:security-advisory:@aws-sdk/client-sso-oidc:R4D23z5DfuGnx9gw9owlO+00uvQFd0bicInfBW7KVEzbcFc/eNy9+Aes4uqhXfHpSn2k+cK290hXYLXOC+XsQQ== Completed in 8ms
+322 timing metavuln:cache:get:security-advisory:@aws-sdk/client-sts:wJ7wQR0z2mdbfb+7z37FXEyU7ndzEqTjJRFwvsli2Ky1gA2ssYWPmnjrZbapuo1Go3esK1xcqRS4A3vJG397Dg== Completed in 63ms
+323 timing metavuln:load:security-advisory:@aws-sdk/client-sts:R4D23z5DfuGnx9gw9owlO+00uvQFd0bicInfBW7KVEzbcFc/eNy9+Aes4uqhXfHpSn2k+cK290hXYLXOC+XsQQ== Completed in 4ms
+324 timing metavuln:cache:put:security-advisory:@aws-sdk/client-s3:fFdE1/+EDFy8DLTjF4NGWTjVlMJ2w/pHch9M8qdM2fmaz6wO3ZzMqq0GV066WxrxOZUieHAndRMWCo9y7PqHiQ== Completed in 26ms
+325 timing metavuln:calculate:security-advisory:@aws-sdk/client-s3:R4D23z5DfuGnx9gw9owlO+00uvQFd0bicInfBW7KVEzbcFc/eNy9+Aes4uqhXfHpSn2k+cK290hXYLXOC+XsQQ== Completed in 73ms
+326 timing metavuln:cache:put:security-advisory:@aws-sdk/client-sso-oidc:TjPBcRZweeYzLTPHvJNSgujkFQlOLUAsrVww8UbfJoLpk1XyatMArPmZSdurtdENyuzewn4TiIYqghPhBbw4tQ== Completed in 12ms
+327 timing metavuln:calculate:security-advisory:@aws-sdk/client-sso-oidc:R4D23z5DfuGnx9gw9owlO+00uvQFd0bicInfBW7KVEzbcFc/eNy9+Aes4uqhXfHpSn2k+cK290hXYLXOC+XsQQ== Completed in 74ms
+328 timing metavuln:cache:put:security-advisory:@aws-sdk/client-sts:wJ7wQR0z2mdbfb+7z37FXEyU7ndzEqTjJRFwvsli2Ky1gA2ssYWPmnjrZbapuo1Go3esK1xcqRS4A3vJG397Dg== Completed in 7ms
+329 timing metavuln:calculate:security-advisory:@aws-sdk/client-sts:R4D23z5DfuGnx9gw9owlO+00uvQFd0bicInfBW7KVEzbcFc/eNy9+Aes4uqhXfHpSn2k+cK290hXYLXOC+XsQQ== Completed in 74ms
+330 timing metavuln:cache:put:security-advisory:@aws-sdk/client-sso:D/pvWXML1BZOqepIks7YOieBWy9zuKXz4T00uP9sUe9YYC4iXG/Tyq/06kF33YB5DDpA0xbtIlO3db69mdXC+w== Completed in 21ms
+331 timing metavuln:calculate:security-advisory:@aws-sdk/client-sso:R4D23z5DfuGnx9gw9owlO+00uvQFd0bicInfBW7KVEzbcFc/eNy9+Aes4uqhXfHpSn2k+cK290hXYLXOC+XsQQ== Completed in 75ms
+332 timing metavuln:cache:get:security-advisory:@aws-sdk/client-s3:sRolBx0AY61vktZ4kbvkhjqWyW3esfj+oELHJolitgnkLG5i/iY4LCy9nIdkKTeAI9AFil0S7Xb8Nhp+eUNv0g== Completed in 2ms
+333 timing metavuln:load:security-advisory:@aws-sdk/client-s3:BD3GgEbM/DqcSdXg9LzLRJaq6OfCEq9zgOvS4Vwmlk+zCJgplLSox/awc8pNCnsWzM/LabvI3B9mVxl4yM9lQw== Completed in 209ms
+334 timing metavuln:cache:get:security-advisory:@aws-sdk/client-sso-oidc:KrD3oCJpb9qPcPW3fw+EG8viJEiMrik3Po87SWPgFNbiJYjToD+JUI5RWJaD/hqXaXg8KpJ4/JB/u+2+lnIIng== Completed in 212ms
+335 timing metavuln:load:security-advisory:@aws-sdk/client-sso-oidc:BD3GgEbM/DqcSdXg9LzLRJaq6OfCEq9zgOvS4Vwmlk+zCJgplLSox/awc8pNCnsWzM/LabvI3B9mVxl4yM9lQw== Completed in 38ms
+336 timing metavuln:cache:get:security-advisory:@aws-sdk/credential-provider-ini:XDtpvEgGKprsFm8ctlO98dIXa2u/ila+4ev9ofyzqv1tNEJDkGFIIrogmitUPSQeS4XCZFIJEk0DQvPLSwONkQ== Completed in 251ms
+337 timing metavuln:cache:get:security-advisory:@aws-sdk/credential-provider-web-identity:3JKnamWxe4ozjdSJI1zkboMXTK0u8DScM5geFoK9SoPzkPx01tq8ekZlgdPNtGD2jRdxjP3TisD5Cvhw0tppGA== Completed in 250ms
+338 timing metavuln:cache:put:security-advisory:@aws-sdk/client-s3:sRolBx0AY61vktZ4kbvkhjqWyW3esfj+oELHJolitgnkLG5i/iY4LCy9nIdkKTeAI9AFil0S7Xb8Nhp+eUNv0g== Completed in 44ms
+339 timing metavuln:calculate:security-advisory:@aws-sdk/client-s3:BD3GgEbM/DqcSdXg9LzLRJaq6OfCEq9zgOvS4Vwmlk+zCJgplLSox/awc8pNCnsWzM/LabvI3B9mVxl4yM9lQw== Completed in 256ms
+340 timing metavuln:cache:put:security-advisory:@aws-sdk/client-sso-oidc:KrD3oCJpb9qPcPW3fw+EG8viJEiMrik3Po87SWPgFNbiJYjToD+JUI5RWJaD/hqXaXg8KpJ4/JB/u+2+lnIIng== Completed in 6ms
+341 timing metavuln:calculate:security-advisory:@aws-sdk/client-sso-oidc:BD3GgEbM/DqcSdXg9LzLRJaq6OfCEq9zgOvS4Vwmlk+zCJgplLSox/awc8pNCnsWzM/LabvI3B9mVxl4yM9lQw== Completed in 257ms
+342 http fetch GET 200 https://registry.npmjs.org/@aws-sdk%2fcredential-provider-web-identity 365ms (cache miss)
+343 timing metavuln:packument:@aws-sdk/credential-provider-web-identity Completed in 367ms
+344 timing metavuln:load:security-advisory:@aws-sdk/credential-provider-web-identity:BD3GgEbM/DqcSdXg9LzLRJaq6OfCEq9zgOvS4Vwmlk+zCJgplLSox/awc8pNCnsWzM/LabvI3B9mVxl4yM9lQw== Completed in 10ms
+345 timing metavuln:cache:put:security-advisory:@aws-sdk/credential-provider-web-identity:3JKnamWxe4ozjdSJI1zkboMXTK0u8DScM5geFoK9SoPzkPx01tq8ekZlgdPNtGD2jRdxjP3TisD5Cvhw0tppGA== Completed in 6ms
+346 timing metavuln:calculate:security-advisory:@aws-sdk/credential-provider-web-identity:BD3GgEbM/DqcSdXg9LzLRJaq6OfCEq9zgOvS4Vwmlk+zCJgplLSox/awc8pNCnsWzM/LabvI3B9mVxl4yM9lQw== Completed in 384ms
+347 http fetch GET 200 https://registry.npmjs.org/@aws-sdk%2fcredential-provider-ini 384ms (cache miss)
+348 timing metavuln:packument:@aws-sdk/credential-provider-ini Completed in 388ms
+349 timing metavuln:load:security-advisory:@aws-sdk/credential-provider-ini:BD3GgEbM/DqcSdXg9LzLRJaq6OfCEq9zgOvS4Vwmlk+zCJgplLSox/awc8pNCnsWzM/LabvI3B9mVxl4yM9lQw== Completed in 10ms
+350 timing metavuln:cache:put:security-advisory:@aws-sdk/credential-provider-ini:XDtpvEgGKprsFm8ctlO98dIXa2u/ila+4ev9ofyzqv1tNEJDkGFIIrogmitUPSQeS4XCZFIJEk0DQvPLSwONkQ== Completed in 6ms
+351 timing metavuln:calculate:security-advisory:@aws-sdk/credential-provider-ini:BD3GgEbM/DqcSdXg9LzLRJaq6OfCEq9zgOvS4Vwmlk+zCJgplLSox/awc8pNCnsWzM/LabvI3B9mVxl4yM9lQw== Completed in 404ms
+352 timing metavuln:cache:get:security-advisory:@aws-sdk/credential-provider-ini:mR8GSrM5MMSnow5nQKfPHkC+tIJiptNDU5YxRaHMjlN8nt5gxWhzgeZcCCofSogbzsKSy5LBfkQPj/QClvXyUA== Completed in 2ms
+353 timing metavuln:load:security-advisory:@aws-sdk/credential-provider-ini:g+ggeQvC9Ah7RJKDJeYz4YeCBbYuDTbrTuVNn+dzbNlu25J1nt8Stxscil1sHKdgvAphhA5V6LLy46BTDyBOtg== Completed in 196ms
+354 timing metavuln:cache:get:security-advisory:@aws-sdk/credential-provider-node:ZMODE2PRmKcEZLvOlbeHZaEKXJfoy66p06Rn4eXQoQEzNyjK068XXJmhawoc6U4KVhMHwl8XoFJj0J2euBQ2Hg== Completed in 198ms
+355 timing metavuln:cache:put:security-advisory:@aws-sdk/credential-provider-ini:mR8GSrM5MMSnow5nQKfPHkC+tIJiptNDU5YxRaHMjlN8nt5gxWhzgeZcCCofSogbzsKSy5LBfkQPj/QClvXyUA== Completed in 5ms
+356 timing metavuln:calculate:security-advisory:@aws-sdk/credential-provider-ini:g+ggeQvC9Ah7RJKDJeYz4YeCBbYuDTbrTuVNn+dzbNlu25J1nt8Stxscil1sHKdgvAphhA5V6LLy46BTDyBOtg== Completed in 203ms
+357 http fetch GET 200 https://registry.npmjs.org/@aws-sdk%2fcredential-provider-node 317ms (cache miss)
+358 timing metavuln:packument:@aws-sdk/credential-provider-node Completed in 321ms
+359 timing metavuln:load:security-advisory:@aws-sdk/credential-provider-node:g+ggeQvC9Ah7RJKDJeYz4YeCBbYuDTbrTuVNn+dzbNlu25J1nt8Stxscil1sHKdgvAphhA5V6LLy46BTDyBOtg== Completed in 5ms
+360 timing metavuln:cache:put:security-advisory:@aws-sdk/credential-provider-node:ZMODE2PRmKcEZLvOlbeHZaEKXJfoy66p06Rn4eXQoQEzNyjK068XXJmhawoc6U4KVhMHwl8XoFJj0J2euBQ2Hg== Completed in 4ms
+361 timing metavuln:calculate:security-advisory:@aws-sdk/credential-provider-node:g+ggeQvC9Ah7RJKDJeYz4YeCBbYuDTbrTuVNn+dzbNlu25J1nt8Stxscil1sHKdgvAphhA5V6LLy46BTDyBOtg== Completed in 330ms
+362 timing metavuln:cache:get:security-advisory:@aws-sdk/credential-provider-node:3nphWc/QGn6FjAbO4d+iCDySkJIg1E+cq2yMUYdMQ862NxgE45zPfYpNdX3a9WdbC9pXlzVy8MHsaxd/NMAQ1A== Completed in 0ms
+363 timing metavuln:load:security-advisory:@aws-sdk/credential-provider-node:mR8GSrM5MMSnow5nQKfPHkC+tIJiptNDU5YxRaHMjlN8nt5gxWhzgeZcCCofSogbzsKSy5LBfkQPj/QClvXyUA== Completed in 213ms
+364 timing metavuln:cache:put:security-advisory:@aws-sdk/credential-provider-node:3nphWc/QGn6FjAbO4d+iCDySkJIg1E+cq2yMUYdMQ862NxgE45zPfYpNdX3a9WdbC9pXlzVy8MHsaxd/NMAQ1A== Completed in 6ms
+365 timing metavuln:calculate:security-advisory:@aws-sdk/credential-provider-node:mR8GSrM5MMSnow5nQKfPHkC+tIJiptNDU5YxRaHMjlN8nt5gxWhzgeZcCCofSogbzsKSy5LBfkQPj/QClvXyUA== Completed in 219ms
+366 timing metavuln:cache:get:security-advisory:@aws-sdk/client-s3:edqCyXFscQNUTr+pkntzzi9bt+W/NVhw7+LNu7Z1guH0KOqA5xSRXzA5FmlfB9n19AldOqykKGVvOUWUSs0hyQ== Completed in 1ms
+367 timing metavuln:load:security-advisory:@aws-sdk/client-s3:ZMODE2PRmKcEZLvOlbeHZaEKXJfoy66p06Rn4eXQoQEzNyjK068XXJmhawoc6U4KVhMHwl8XoFJj0J2euBQ2Hg== Completed in 262ms
+368 timing metavuln:cache:get:security-advisory:@aws-sdk/client-sso-oidc:i3O3tkfWucF/z8xcoyYZI4ArJbuqVXTXGheJVqf4h7gLQz+RTxE0Wu/oellrAJu4ZWjMnKlWehO/j4fHx1Kukg== Completed in 263ms
+369 timing metavuln:load:security-advisory:@aws-sdk/client-sso-oidc:ZMODE2PRmKcEZLvOlbeHZaEKXJfoy66p06Rn4eXQoQEzNyjK068XXJmhawoc6U4KVhMHwl8XoFJj0J2euBQ2Hg== Completed in 26ms
+370 timing metavuln:cache:get:security-advisory:@aws-sdk/client-sts:/km/i14JJAJ7Ewib6QEytl8FklkhH8hhCa5LsegI2if64MXJ7GxZTFmBhTxZG/1Uqtq6Hl6aiCjWJkDQr1YU3A== Completed in 289ms
+371 timing metavuln:load:security-advisory:@aws-sdk/client-sts:ZMODE2PRmKcEZLvOlbeHZaEKXJfoy66p06Rn4eXQoQEzNyjK068XXJmhawoc6U4KVhMHwl8XoFJj0J2euBQ2Hg== Completed in 6ms
+372 timing metavuln:cache:put:security-advisory:@aws-sdk/client-s3:edqCyXFscQNUTr+pkntzzi9bt+W/NVhw7+LNu7Z1guH0KOqA5xSRXzA5FmlfB9n19AldOqykKGVvOUWUSs0hyQ== Completed in 39ms
+373 timing metavuln:calculate:security-advisory:@aws-sdk/client-s3:ZMODE2PRmKcEZLvOlbeHZaEKXJfoy66p06Rn4eXQoQEzNyjK068XXJmhawoc6U4KVhMHwl8XoFJj0J2euBQ2Hg== Completed in 302ms
+374 timing metavuln:cache:put:security-advisory:@aws-sdk/client-sso-oidc:i3O3tkfWucF/z8xcoyYZI4ArJbuqVXTXGheJVqf4h7gLQz+RTxE0Wu/oellrAJu4ZWjMnKlWehO/j4fHx1Kukg== Completed in 14ms
+375 timing metavuln:calculate:security-advisory:@aws-sdk/client-sso-oidc:ZMODE2PRmKcEZLvOlbeHZaEKXJfoy66p06Rn4eXQoQEzNyjK068XXJmhawoc6U4KVhMHwl8XoFJj0J2euBQ2Hg== Completed in 303ms
+376 timing metavuln:cache:put:security-advisory:@aws-sdk/client-sts:/km/i14JJAJ7Ewib6QEytl8FklkhH8hhCa5LsegI2if64MXJ7GxZTFmBhTxZG/1Uqtq6Hl6aiCjWJkDQr1YU3A== Completed in 7ms
+377 timing metavuln:calculate:security-advisory:@aws-sdk/client-sts:ZMODE2PRmKcEZLvOlbeHZaEKXJfoy66p06Rn4eXQoQEzNyjK068XXJmhawoc6U4KVhMHwl8XoFJj0J2euBQ2Hg== Completed in 302ms
+378 timing auditReport:init Completed in 4807ms
+379 timing reify:audit Completed in 5062ms
+380 timing reify Completed in 5901ms
+381 silly ADD node_modules/queue
+382 silly ADD node_modules/image-size
+383 silly ADD
+384 silly ADD
+385 silly ADD
+386 silly ADD
+387 silly ADD
+388 silly ADD
+389 silly ADD
+390 silly ADD
+391 silly ADD
+392 silly ADD
+393 silly ADD
+394 silly ADD
+395 silly ADD
+396 silly ADD
+397 silly ADD
+398 silly ADD
+399 silly ADD
+400 silly ADD
+401 silly ADD
+402 silly ADD
+403 silly ADD
+404 silly ADD
+405 silly ADD
+406 silly ADD
+407 silly ADD
+408 silly ADD
+409 silly ADD
+410 silly ADD
+411 silly ADD
+412 silly ADD
+413 silly ADD
+414 silly ADD
+415 silly ADD
+416 silly ADD
+417 silly ADD
+418 silly ADD
+419 silly ADD
+420 silly ADD
+421 silly ADD
+422 silly ADD
+423 silly ADD
+424 silly ADD
+425 silly ADD
+426 silly ADD
+427 silly ADD
+428 silly ADD
+429 silly ADD
+430 silly ADD
+431 silly ADD
+432 silly ADD
+433 silly ADD
+434 silly ADD
+435 silly ADD
+436 timing command:install Completed in 6005ms
+437 verbose exit 0
+438 timing npm Completed in 6401ms
+439 info ok
