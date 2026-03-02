@@ -1,0 +1,74 @@
+services:
+  sea-aquarium-backend:
+    build:
+      context: ..
+      dockerfile: spark/Dockerfile
+      platforms:
+        - linux/amd64
+        - linux/arm64
+    image: swr.cn-east-3.myhuaweicloud.com/cloud-mdgx/sea-aquarium-spark:${TAG:-latest}
+    container_name: sea-aquarium-backend
+    ports:
+      - "8188:8188"
+    volumes:
+      - "./storage:/root"
+      - "./storage-models/models:/root/ComfyUI/models"
+      - "./storage-models/hf-hub:/root/.cache/huggingface/hub"
+      - "./storage-models/torch-hub:/root/.cache/torch/hub"
+      - "./storage-user/input:/root/ComfyUI/input"
+      - "./storage-user/output:/root/ComfyUI/output"
+      - "./storage-user/workflows:/root/ComfyUI/user/default/workflows"
+    environment:
+      - CLI_ARGS=
+    runtime: nvidia
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8188/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    restart: unless-stopped
+
+  # sea-aquarium Frontend - Next.js UI
+  sea-aquarium-frontend:
+    container_name: sea-aquarium-frontend
+    build:
+      context: ../../ui
+      dockerfile: Dockerfile
+      platforms:
+        - linux/amd64
+        - linux/arm64
+    image: swr.cn-east-3.myhuaweicloud.com/cloud-mdgx/sea-aquarium-frontend:${TAG:-latest}
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - NEXT_TELEMETRY_DISABLED=1
+      # 可以添加其他环境变量
+      # - API_KEY=your_api_key_here
+      # - DATABASE_URL=your_database_url_here
+    networks:
+      - sea-aquarium-network
+    depends_on:
+      sea-aquarium-backend:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+# 网络配置
+networks:
+  sea-aquarium-network:
+    driver: bridge
+    name: sea-aquarium-network
+
+# 卷配置（可选，用于持久化数据）
+volumes:
+  comfyui-models:
+  comfyui-output:
+  backend-outputs:

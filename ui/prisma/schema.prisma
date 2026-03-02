@@ -3,7 +3,7 @@
 generator client {
   provider = "prisma-client-js"
   // 👇 关键：必须加上这个，否则 Docker 里会报错！
-  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x", "linux-musl-arm64-openssl-3.0.x"]
 }
 
 datasource db {

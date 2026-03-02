@@ -70,3 +70,14 @@ ui/test-screenshots
 ui/public/uploads
 
 .cursor
+
+# 拦截 NVIDIA 计算缓存
+storage/.nv/
+
+# 拦截 ComfyUI 工具（选择选项 B，不追踪其内容）
+storage/ComfyUI/
+
+# 常见的日志和临时文件（可选添加）
+*.log
+__pycache__/
+.DS_Store
